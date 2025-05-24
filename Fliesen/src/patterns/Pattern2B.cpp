@@ -16,7 +16,6 @@ void Pattern2B::apply(Floor &floor, const Config &cfg) {
     double current_pos_x = 0, current_pos_y = 0;
     bool verticalTile = true;
 
-    int counter = 0;
     while (current_pos_y < cfg.floor_height) {
         current_pos_x = 0;
 
@@ -37,7 +36,6 @@ void Pattern2B::apply(Floor &floor, const Config &cfg) {
             }
             current_pos_x += tile_width;
         }
-        counter++;
         verticalTile = !verticalTile;
         current_pos_y += 2 * tile_height;
     }

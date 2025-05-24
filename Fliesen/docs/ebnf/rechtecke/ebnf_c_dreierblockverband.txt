@@ -1,0 +1,10 @@
+<pattern>     ::= (<zeile_even> <zeile_odd>)+
+
+<zeile_even> ::= (<hhv_block>)+
+<zeile_odd>  ::= (<vhh_block>)+
+
+<hhv_block>  ::= H H V
+<vhh_block>  ::= V H H
+
+H ::= horizontal tile
+V ::= vertical tile
