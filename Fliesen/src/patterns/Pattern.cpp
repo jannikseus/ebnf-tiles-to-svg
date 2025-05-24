@@ -1,11 +1,16 @@
 #include "patterns/Pattern.h"
+#include "patterns/Pattern2A.h"
 #include "patterns/Pattern2B.h"
 #include <stdexcept>
 #include <memory>
 
-std::unique_ptr<Pattern> Pattern::create(const Config& cfg) {
-     if (cfg.pattern == "2b") {
+
+std::unique_ptr<Pattern> Pattern::create(const Config &cfg) {
+    if (cfg.pattern == "2a") {
+        return std::make_unique<Pattern2A>();
+    } else if (cfg.pattern == "2b") {
         return std::make_unique<Pattern2B>();
+    } else {
+        throw std::runtime_error("Unknown pattern type: " + cfg.pattern);
     }
-    throw std::runtime_error("Unknown pattern type: " + cfg.pattern);
 }

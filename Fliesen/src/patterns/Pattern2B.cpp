@@ -6,6 +6,9 @@ void Pattern2B::apply(Floor &floor, const Config &cfg) {
     const double tile_width = cfg.tile_width;
     const double tile_height = cfg.tile_height;
 
+    if (tile_width <= 0 || tile_height <= 0) {
+        throw std::runtime_error("Tile width and height must be positive.");
+    }
     if (std::abs(tile_width - 2 * tile_height) > 1e-6) {
         throw std::runtime_error("Pattern2B benötigt tile_width = 2 * tile_height");
     }

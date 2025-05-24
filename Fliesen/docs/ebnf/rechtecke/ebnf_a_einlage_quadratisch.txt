@@ -1,0 +1,6 @@
+<pattern>       ::= (<column>)+
+
+<column>        ::= (<V H> <H V>)+   // abwechselndes Spaltenmuster
+
+H               ::= horizontal tile
+V               ::= vertical tile
