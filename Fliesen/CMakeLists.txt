@@ -9,11 +9,21 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include_directories(${PROJECT_SOURCE_DIR}/include)
 
 # Quelldateien sammeln
-file(GLOB SRC_FILES "${PROJECT_SOURCE_DIR}/src/*.cpp")
+file(GLOB_RECURSE SRC_FILES "${PROJECT_SOURCE_DIR}/src/*.cpp")
 
 # Haupt-Executable
-add_executable(fliesen ${SRC_FILES}
-        src/main.cpp)
+add_executable(fliesen ${SRC_FILES})
 
 # Install-Regeln (optional)
 install(TARGETS fliesen DESTINATION bin)
+
+# nlohmann/json als Header-only
+include(FetchContent)
+FetchContent_Declare(
+        json
+        GIT_REPOSITORY https://github.com/nlohmann/json.git
+        GIT_TAG v3.12.0
+)
+FetchContent_MakeAvailable(json)
+
+target_link_libraries(fliesen PRIVATE nlohmann_json::nlohmann_json)
