@@ -1,11 +1,8 @@
-{
-  "floor_width": 5000,
-  "floor_height": 3000,
-  "tile_width": 200,
-  "tile_height": 100,
-  "pattern": "A",
-  "type": "rect",
-  "angle_offset": 0,
-  "output_csv": "out/fliesen_a.csv",
-  "output_svg": "out/fliesen_a.svg"
-}
+<pattern>       ::= (<superblock>)+
+
+<superblock>    ::= Q Q Q
+                    Q - Q
+                    - Q -
+
+Q ::= quadratische Fliese
+- ::= Lücke (nicht belegt)

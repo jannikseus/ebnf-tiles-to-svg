@@ -12,9 +12,7 @@ include_directories(${PROJECT_SOURCE_DIR}/include)
 file(GLOB_RECURSE SRC_FILES "${PROJECT_SOURCE_DIR}/src/*.cpp")
 
 # Haupt-Executable
-add_executable(fliesen ${SRC_FILES}
-        src/patterns/Pattern2F.cpp
-        src/patterns/Pattern2D.cpp)
+add_executable(fliesen ${SRC_FILES})
 
 # Install-Regeln (optional)
 install(TARGETS fliesen DESTINATION bin)

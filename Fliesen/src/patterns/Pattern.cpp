@@ -5,9 +5,12 @@
 #include "patterns/Pattern2D.h"
 #include "patterns/Pattern2E.h"
 #include "patterns/Pattern2F.h"
+#include "patterns/Pattern1A.h"
+#include "patterns/Pattern1B.h"
+#include "patterns/Pattern1C.h"
+#include "patterns/Pattern1D.h"
 #include <stdexcept>
 #include <memory>
-
 
 std::unique_ptr<Pattern> Pattern::create(const Config &cfg) {
     if (cfg.pattern == "2a") {
@@ -22,6 +25,14 @@ std::unique_ptr<Pattern> Pattern::create(const Config &cfg) {
         return std::make_unique<Pattern2E>();
     } else if (cfg.pattern == "2f") {
         return std::make_unique<Pattern2F>();
+    } else if (cfg.pattern == "1a") {
+        return std::make_unique<Pattern1A>();
+    } else if (cfg.pattern == "1b") {
+        return std::make_unique<Pattern1B>();
+    } else if (cfg.pattern == "1c") {
+        return std::make_unique<Pattern1C>();
+    } else if (cfg.pattern == "1d") {
+        return std::make_unique<Pattern1D>();
     } else {
         throw std::runtime_error("Unknown pattern type: " + cfg.pattern);
     }
