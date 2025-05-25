@@ -1,0 +1,8 @@
+<pattern>        ::= (<superblock>)+
+
+<superblock>     ::= <lblock> <lblock> <lblock> <lblock>
+
+<lblock>         ::= H V | V H      // L-förmige Kombination aus horizontaler und vertikaler Fliese
+
+H                ::= horizontal tile
+V                ::= vertical tile

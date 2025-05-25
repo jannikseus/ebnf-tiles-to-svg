@@ -11,7 +11,9 @@ Floor::Floor(const double width, const double height)
 }
 
 void Floor::addTile(const Tile &tile) {
-    tiles_.push_back(tile);
+    if (tile.x < width_ && tile.y < height_) {
+        tiles_.push_back(tile);
+    }
 }
 
 const std::vector<Tile> &Floor::tiles() const {
@@ -47,7 +49,6 @@ void Floor::writeSvg(const std::string &filename, const double angleOffset) cons
             {t.width / 2, t.height / 2},
             {-t.width / 2, t.height / 2},
         };
-
 
 
         const double angle = (t.angle + angleOffset) * M_PI / 180.0;
