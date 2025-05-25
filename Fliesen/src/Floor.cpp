@@ -4,7 +4,6 @@
 #include <iomanip>
 #include <cmath>
 #include <filesystem>
-#include <iostream>
 
 Floor::Floor(const double width, const double height)
     : width_(width), height_(height) {
