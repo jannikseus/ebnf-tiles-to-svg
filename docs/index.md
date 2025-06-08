@@ -1,30 +1,17 @@
-# 💫 A beautiful readme for a beautiful article 🗞️
+# Welcome to MkDocs
 
-This is a sample readme to show how to make cool GitLab pages with mkdocs.
+For full documentation visit [mkdocs.org](https://www.mkdocs.org).
 
-## 🚀 First chapter
+## Commands
 
-!!! quote "Martin Luther King"
-    I've a dream !
+* `mkdocs new [dir-name]` - Create a new project.
+* `mkdocs serve` - Start the live-reloading docs server.
+* `mkdocs build` - Build the documentation site.
+* `mkdocs -h` - Print help message and exit.
 
-### 🤙 A level-2 chapter
+## Project layout
 
-??? info "Some sensitive data"
-    🤐 This is secret data
-
-## ✌️ Second one
-
-!!! tip "A interesting blog"
-    [yodamad's blog](https://yodamad.hashnode.dev/)
-
-## 🎶 With annotations
-
-This a text explaining something about mkdocs (1) ; this text is really interesting !
-{ .annotate }
-
-1.  🔗 [mkdocs](https://www.mkdocs.org/) is an opensource project
-
-!!! example annotate
-    A cool sample of a stuff (1)
-
-1.  🚨 This is just an example, adapt it...
+    mkdocs.yml    # The configuration file.
+    docs/
+        index.md  # The documentation homepage.
+        ...       # Other markdown pages, images and other files.
