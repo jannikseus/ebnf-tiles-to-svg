@@ -5,13 +5,14 @@ pages:
   stage: deploy
   image: squidfunk/mkdocs-material
   before_script:
-    - pip install mkdocs-same-dir
+    - pip install mkdocs
   script:
+    - mkdocs --version
     - mkdocs build --site-dir public
   artifacts:
     paths:
       - public
-  needs: [ ]
-  interruptible: true
   only:
     - main
+  needs: []
+  interruptible: true
