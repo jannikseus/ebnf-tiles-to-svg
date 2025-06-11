@@ -1,51 +1,77 @@
 #include "patterns/Pattern1D.h"
 #include <cmath>
+#include <iostream>
 #include <stdexcept>
 
 void Pattern1D::apply(Floor &floor, const Config &cfg) {
-    const double tile_width = cfg.tile_width;
-    const double tile_height = cfg.tile_height;
+    const double tile_length = cfg.tile_width;
 
-    if (tile_width <= 0 || tile_height <= 0) {
+    if (tile_length <= 0 || cfg.tile_height <= 0) {
         throw std::runtime_error("Tile width and height must be positive.");
     }
-    if (tile_height != tile_width) {
-        throw std::runtime_error("Pattern1A benötigt quadratische Fliesen (tile_width == tile_height).");
+    if (tile_length != cfg.tile_height) {
+        throw std::runtime_error("Pattern1D benötigt quadratische Fliesen (tile_width == tile_height).");
     }
 
-    const double step = 4 * tile_height;
+    const int rows = static_cast<int>(cfg.floor_height / tile_length);
+    const int cols = static_cast<int>(cfg.floor_width / tile_length);
+    const double offset = 0.5 * tile_length;
 
-    for (double current_pos_y = 0; current_pos_y + step < cfg.floor_height + 4 * tile_height; current_pos_y += step) {
-        for (double current_pos_x = 0; current_pos_x + step < cfg.floor_width + 4 * tile_width; current_pos_x += step) {
-            // 1. Reihe
-            floor.addTile({current_pos_x, current_pos_y, tile_width, tile_height, 0.0});
-            floor.addTile({
-                current_pos_x + 0.75 * tile_width, current_pos_y - 0.50 * tile_height, tile_width, tile_height, 90.0
-            });
+    // === 1. Erste Reihe (y == 0) ===
+    for (int col = 0; col * tile_length < cfg.floor_width; ++col) {
+        double x = col * tile_length;
+        floor.addTile({x, 0.0, tile_length, tile_length, 0.0});
+    }
 
-            // 2. Reihe
-            floor.addTile({
-                current_pos_x + 0.5 * tile_width, current_pos_y + tile_height, tile_width, tile_height, 0.0
-            });
-            floor.addTile({
-                current_pos_x + 1.25 * tile_width, current_pos_y + 0.50 * tile_height, tile_width, tile_height, 90.0
-            });
+    // === 2. Erste Spalte (x == 0), ab row = 1 ===
+    for (int row = 1; row * tile_length < cfg.floor_height; ++row) {
+        double y = row * tile_length;
+        floor.addTile({0.0, y, tile_length, tile_length, 0.0});
+    }
 
-            // 3. Reihe
-            floor.addTile({
-                current_pos_x - 0.25 * tile_width, current_pos_y + 1.5 * tile_height, tile_width, tile_height, 90.0
-            });
-            floor.addTile({
-                current_pos_x + tile_width, current_pos_y + 2 * tile_height, tile_width, tile_height, 0.0
-            });
+    // === 3. Innenbereich in 5x5-Musterblöcken ===
+    const std::vector<std::pair<double, double>> patternOffsets = {
+        {-offset, 0},
+        {+offset, -offset},
+        {0, tile_length * 1},
+        {tile_length, tile_length - offset},
+        {tile_length * 2, 0},
+        {tile_length * 3, -offset},
 
-            //  4. Reihe
-            floor.addTile({
-                current_pos_x - 0.5 * tile_width, current_pos_y + 3 * tile_height, tile_width, tile_height, 0.0
-            });
-            floor.addTile({
-                current_pos_x + 0.25 * tile_width, current_pos_y + 2.5 * tile_height, tile_width, tile_height, 90.0
-            });
+        {-offset, tile_length * 2 + offset},
+        {+offset, tile_length * 2},
+        {tile_length + offset, tile_length * 2 - offset},
+        {tile_length * 2 + offset, tile_length},
+        {tile_length * 3 + offset, tile_length - offset},
+
+        {0, tile_length * 3 + offset},
+        {tile_length, tile_length * 3},
+        {tile_length * 2, tile_length * 3 - offset},
+        {tile_length * 3, tile_length * 2},
+        {tile_length * 4, tile_length * 2 - offset},
+
+        {tile_length + offset, tile_length * 4},
+        {tile_length * 2 + offset, tile_length * 4 - offset},
+        {tile_length * 3 + offset, tile_length * 3},
+        {tile_length * 4 + offset, tile_length * 3 - offset},
+        {tile_length * 4, tile_length * 4}
+    };
+
+    for (int row = 1; row <= rows; row += 5) {
+        for (int col = 1; col <= cols; col += 5) {
+            double baseX = col * tile_length;
+            double baseY = row * tile_length;
+
+            for (const auto &[dx, dy] : patternOffsets) {
+                double x = baseX + dx;
+                double y = baseY + dy;
+
+                if (x >= 0 && x + tile_length <= cfg.floor_width &&
+                    y >= 0 && y + tile_length <= cfg.floor_height) {
+                    floor.addTile({x, y, tile_length, tile_length, 0.0});
+                }
+            }
         }
     }
 }
+
