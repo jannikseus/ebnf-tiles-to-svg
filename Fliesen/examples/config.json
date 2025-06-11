@@ -1,10 +1,10 @@
 {
-  "floor_width": 5000,
-  "floor_height": 3000,
-  "tile_width": 200,
-  "tile_height": 100,
-  "pattern": "a",
+  "floor_width": 400,
+  "floor_height": 550,
+  "tile_width": 50,
+  "tile_height": 50,
+  "pattern": "1d",
   "angle_offset": 0,
-  "output_csv": "out/fliesen.csv",
-  "output_svg": "out/fliesen.svg"
+  "output_csv": "out/fliesen_1d.csv",
+  "output_svg": "out/fliesen_1d.svg"
 }

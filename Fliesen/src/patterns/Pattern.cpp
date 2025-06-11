@@ -13,7 +13,41 @@
 #include <memory>
 
 std::unique_ptr<Pattern> Pattern::create(const Config &cfg) {
-    if (cfg.pattern == "2a") {
+    switch (cfg.pattern) {
+        case PatternType::PATTERN_1A:
+            return std::make_unique<Pattern1A>();
+            break;
+        case PatternType::PATTERN_1B:
+            return std::make_unique<Pattern1B>();
+            break;
+        case PatternType::PATTERN_1C:
+            return std::make_unique<Pattern1C>();
+            break;
+        case PatternType::PATTERN_1D:
+            return std::make_unique<Pattern1D>();
+            break;
+        case PatternType::PATTERN_2A:
+            return std::make_unique<Pattern2A>();
+            break;
+        case PatternType::PATTERN_2B:
+            return std::make_unique<Pattern2B>();
+            break;
+        case PatternType::PATTERN_2C:
+            return std::make_unique<Pattern2C>();
+            break;
+        case PatternType::PATTERN_2D:
+            return std::make_unique<Pattern2D>();
+            break;
+        case PatternType::PATTERN_2E:
+            return std::make_unique<Pattern2E>();
+            break;
+        case PatternType::PATTERN_2F:
+            return std::make_unique<Pattern2F>();
+            break;
+        default:
+            throw std::runtime_error("Unknown pattern type.");
+    }
+    /*if (cfg.pattern == "2a") {
         return std::make_unique<Pattern2A>();
     } else if (cfg.pattern == "2b") {
         return std::make_unique<Pattern2B>();
@@ -35,5 +69,5 @@ std::unique_ptr<Pattern> Pattern::create(const Config &cfg) {
         return std::make_unique<Pattern1D>();
     } else {
         throw std::runtime_error("Unknown pattern type: " + cfg.pattern);
-    }
+    }*/
 }

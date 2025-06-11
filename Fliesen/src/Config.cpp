@@ -17,7 +17,7 @@ Config Config::fromJson(const std::string &filename) {
     cfg.floor_height = j.at("floor_height").get<double>();
     cfg.tile_width = j.at("tile_width").get<double>();
     cfg.tile_height = j.at("tile_height").get<double>();
-    cfg.pattern = j.at("pattern").get<std::string>();
+    cfg.pattern = to_pattern_type(j.at("pattern").get<std::string>());
     cfg.angle_offset = j.value("angle_offset", 0.0);
     cfg.output_csv = j.at("output_csv").get<std::string>();
     cfg.output_svg = j.at("output_svg").get<std::string>();

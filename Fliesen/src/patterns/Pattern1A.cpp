@@ -6,7 +6,7 @@ void Pattern1A::apply(Floor &floor, const Config &cfg) {
     const double tile_length = cfg.tile_width;
 
     if (cfg.tile_height != tile_length) {
-        throw std::runtime_error("Pattern1A benötigt quadratische Fliesen (tile_width == tile_height).");
+        throw std::runtime_error("Pattern1A benoetigt quadratische Fliesen (tile_width == tile_height).");
     }
 
     double current_pos_y = 0;
