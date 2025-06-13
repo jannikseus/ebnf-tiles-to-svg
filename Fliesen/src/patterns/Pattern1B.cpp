@@ -2,7 +2,6 @@
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
-#include <bits/ostream.tcc>
 
 void Pattern1B::apply(Floor &floor, const Config &cfg) {
     const double tile_length = cfg.tile_width;
@@ -38,12 +37,9 @@ void Pattern1B::apply(Floor &floor, const Config &cfg) {
             current_pos_x += 2 * tile_length;
             shift_y = std::fmod(shift_y + 0.25, 1.0);
             tile_shift_y = 2 * tile_length * shift_y;
-            //std::cout << "shifty:" << shift_y << " tile_shift_y: " << tile_shift_y << std::endl;
         }
-        std::cout << "-----" << std::endl;
         shift_x = std::fmod(shift_x + 0.25, 1.0);
         tile_shift_x = 2 * tile_length * shift_x;
-        std::cout << "shiftx: " << shift_x << " tile_shift_x: " << tile_shift_x << std::endl;
         current_pos_y += 2 * tile_length;
     }
 }
