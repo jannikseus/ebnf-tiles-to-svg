@@ -2,41 +2,36 @@
 #include <cmath>
 #include <stdexcept>
 
-void Pattern2C::apply(Floor &floor, const Config &cfg) {
-    const double tile_width = cfg.tile_width;
-    const double tile_height = cfg.tile_height;
+void Pattern2C::apply(Floor &floor, const Config &config) {
+    const double w = config.tile_width;
+    const double h = config.tile_height;
 
-    if (tile_width <= 0 || tile_height <= 0) {
-        throw std::runtime_error("Tile width and height must be positive.");
-    }
-    if (std::abs(tile_width - 2 * tile_height) > 1e-6) {
-        throw std::runtime_error("Pattern2B benötigt tile_width = 2 * tile_height");
-    }
+    validatePositiveDimensions(config);
+    validateRectangularTiles(config);
 
-    double current_pos_x = 0, current_pos_y = 0;
+    const double step_x = 1.5 * w;
+    const double step_y = 2.0 * h;
+
     bool evenRow = true;
 
-    while (current_pos_y < cfg.floor_height) {
-        current_pos_x = 0;
-
-        while (current_pos_x < cfg.floor_width) {
+    for (double y = 0; y < config.floor_height; y += step_y) {
+        for (double x = 0; x < config.floor_width; x += step_x) {
             if (evenRow) {
-                floor.addTile({current_pos_x, current_pos_y, tile_width, tile_height, 0.});
-                floor.addTile({current_pos_x, current_pos_y + tile_height, tile_width, tile_height, 0.});
-                floor.addTile({
-                    current_pos_x + 0.75 * tile_width, current_pos_y + 0.5 * tile_height, tile_width, tile_height, 90.
-                });
-            } else {
-                floor.addTile({
-                    current_pos_x - 0.25 * tile_width, current_pos_y + 0.5 * tile_height, tile_width, tile_height, 90.
-                });
-                floor.addTile({current_pos_x + tile_width * 0.5, current_pos_y, tile_width, tile_height, 0.});
-                floor.addTile({current_pos_x + tile_width * 0.5, current_pos_y + tile_height, tile_width, tile_height, 0.});
+                // zwei horizontale Fliesen übereinander
+                floor.addTile({x, y, w, h, 0.0});
+                floor.addTile({x, y + h, w, h, 0.0});
 
+                // eine vertikale Fliese rechts davon
+                floor.addTile({x + 0.75 * w, y + 0.5 * h, w, h, 90.0});
+            } else {
+                // eine vertikale Fliese links versetzt
+                floor.addTile({x - 0.25 * w, y + 0.5 * h, w, h, 90.0});
+
+                // zwei horizontale Fliesen rechts davon
+                floor.addTile({x + 0.5 * w, y, w, h, 0.0});
+                floor.addTile({x + 0.5 * w, y + h, w, h, 0.0});
             }
-            current_pos_x += 1.5 * tile_width;
         }
         evenRow = !evenRow;
-        current_pos_y += 2 * tile_height;
     }
 }
