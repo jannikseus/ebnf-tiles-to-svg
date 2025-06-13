@@ -46,7 +46,7 @@ void Pattern::validatePositiveDimensions(const Config &cfg) {
 }
 
 void Pattern::validateSquareTiles(const Config &cfg) {
-    if (std::abs(cfg.tile_width - cfg.tile_height) > 1e-6) {
+    if (cfg.tile_width != cfg.tile_height) {
         throw std::runtime_error("This pattern requires square tiles (tile_width == tile_height).");
     }
 }
