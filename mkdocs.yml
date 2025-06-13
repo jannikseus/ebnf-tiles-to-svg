@@ -1,12 +1,60 @@
-site_name: 👽 Beautiful Pages with MkDocs Material 🎨
-repo_url: https://gitlab.rlp.net/effprog_2025/projekte/jannik-seus
-
+site_name: Fliesenprojekt SoSe 2025
+site_description: Dokumentation zur C++ Fliesen-Anwendung
+site_author: Jannik Seus
 theme:
   name: material
+  language: de
+  palette:
 
-extra:
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/dein-benutzername
+    # Palette toggle for light mode
+    - scheme: default
+      primary: orange
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+        primary: orange
+        accent: amber
+    # Palette toggle for dark mode
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - toc.integrate
+    - content.code.copy
+    - search.highlight
+    - search.suggest
+
 nav:
-  - 🏠 Home: index.md
+  - Startseite: index.md
+  - Voraussetzungen: 01-voraussetzungen.md
+  - Theorie:
+      - Überblick: theorie/ueberblick.md
+      - Algorithmen & EBNF: theorie/algorithmen.md
+  - Implementierung:
+      - Übersicht: implementierung/uebersicht.md
+      - Einfaches Rechteck-Muster: implementierung/beispiel_rect.md
+      - Pattern 1A & 1B: implementierung/pattern1a_1b.md
+  - Ausgabeformate: ausgabe.md
+  - Nutzen & Ausblick: nutzen.md
+  - Literatur: literatur.md
+
+markdown_extensions:
+  - toc:
+      permalink: true
+  - admonition
+  - codehilite
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+plugins:
+  - search

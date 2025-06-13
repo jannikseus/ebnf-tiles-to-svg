@@ -1,17 +1,34 @@
-# Welcome to MkDocs
+# Fliesenprojekt 2025
 
-For full documentation visit [mkdocs.org](https://www.mkdocs.org).
+Willkommen zur Projektdokumentation des Fliesen-Generators!  
+Diese Seite dokumentiert ein C++-Projekt zur automatisierten Erzeugung und Visualisierung von Fliesenmustern.
 
-## Commands
+## 🎯 Zielsetzung
 
-* `mkdocs new [dir-name]` - Create a new project.
-* `mkdocs serve` - Start the live-reloading docs server.
-* `mkdocs build` - Build the documentation site.
-* `mkdocs -h` - Print help message and exit.
+Ziel des Projekts ist die Entwicklung eines Programms, das auf Basis definierter Musterkonfigurationen (Pattern) automatisch Fliesen auf einer Fläche anordnet. Das Ergebnis wird als **CSV-Datei** für Weiterverarbeitung und als **SVG-Datei** zur Visualisierung ausgegeben.
 
-## Project layout
+## 🧱 Motivation
 
-    mkdocs.yml    # The configuration file.
-    docs/
-        index.md  # The documentation homepage.
-        ...       # Other markdown pages, images and other files.
+Fliesenmuster werden in Architektur, Design und Handwerk oft per Hand geplant. Dieses Projekt soll zeigen, wie sich geometrische Anordnungen programmatisch erzeugen lassen – effizient, exakt und flexibel.
+
+Neben dem praktischen Nutzen dient das Projekt auch als Lernbeispiel für:
+
+- Algorithmisches Denken
+- Strukturierte Softwareentwicklung mit C++
+- Anwendung einfacher geometrischer Operationen
+- Datei-Export und Visualisierung
+
+## 📦 Inhalte der Dokumentation
+
+Diese Dokumentation gliedert sich in folgende Themen:
+
+- **[Voraussetzungen](01-voraussetzungen.md):** Technische Umgebung, Tools, C++ Version
+- **[Theorie](theorie/ueberblick.md):** Hintergrundwissen zu Fliesenmustern und eingesetzten Algorithmen
+- **[Implementierung](implementierung/uebersicht.md):** Architektur, exemplarische Muster, Codebeispiele
+- **[Ausgabeformate](ausgabe.md):** Erklärung der erzeugten CSV- und SVG-Dateien
+- **[Nutzen](nutzen.md):** Einsatzmöglichkeiten, Erweiterungsideen
+- **[Literatur](literatur.md):** Fachliche und technische Quellen
+
+---
+
+📌 Viel Spaß beim Erkunden des Projekts!

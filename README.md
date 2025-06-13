@@ -36,7 +36,10 @@ jannik-seus/
     ├── out/                 # CSV- und SVG-Ausgaben
     ├── docs/                # Grammatiken, Blog, Beispielausgabe etc.
     ├── CMakeLists.txt       # Build-Konfiguration
-    └── README.md            # Diese Datei
+└── docs/                    # Dokumentation (Markdown)
+├── .clang-tidy          # Clang-Tidy Konfiguration
+├── .gitignore            # Git Ignore-Datei
+└── README.md            # Diese Datei
 ```
 
 ---
@@ -113,9 +116,10 @@ Beispiel: `examples/config_b_blockparkett.json`
 ---
 
 ## 📸 Vorschau
+
 Beispielhafte Ausgabe für Typ `2B` Blockparkett:
 
-![](Fliesen/docs/blockverband.svg) 
+![](Fliesen/docs/blockverband.svg)
 ---
 
 Für Feedback, Erweiterungen oder Dokumentationshilfe – einfach melden!
