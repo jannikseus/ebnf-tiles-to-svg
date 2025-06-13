@@ -37,27 +37,22 @@ std::unique_ptr<Pattern> Pattern::create(const Config &config) {
         default:
             throw std::runtime_error("Unknown pattern type.");
     }
-    /*if (cfg.pattern == "2a") {
-        return std::make_unique<Pattern2A>();
-    } else if (cfg.pattern == "2b") {
-        return std::make_unique<Pattern2B>();
-    } else if (cfg.pattern == "2c") {
-        return std::make_unique<Pattern2C>();
-    } else if (cfg.pattern == "2d") {
-        return std::make_unique<Pattern2D>();
-    } else if (cfg.pattern == "2e") {
-        return std::make_unique<Pattern2E>();
-    } else if (cfg.pattern == "2f") {
-        return std::make_unique<Pattern2F>();
-    } else if (cfg.pattern == "1a") {
-        return std::make_unique<Pattern1A>();
-    } else if (cfg.pattern == "1b") {
-        return std::make_unique<Pattern1B>();
-    } else if (cfg.pattern == "1c") {
-        return std::make_unique<Pattern1C>();
-    } else if (cfg.pattern == "1d") {
-        return std::make_unique<Pattern1D>();
-    } else {
-        throw std::runtime_error("Unknown pattern type: " + cfg.pattern);
-    }*/
+}
+
+void Pattern::validatePositiveDimensions(const Config &cfg) {
+    if (cfg.tile_width <= 0 || cfg.tile_height <= 0) {
+        throw std::runtime_error("Tile width and height must be positive.");
+    }
+}
+
+void Pattern::validateSquareTiles(const Config &cfg) {
+    if (std::abs(cfg.tile_width - cfg.tile_height) > 1e-6) {
+        throw std::runtime_error("This pattern requires square tiles (tile_width == tile_height).");
+    }
+}
+
+void Pattern::validateRectangularTiles(const Config &cfg) {
+    if (std::abs(cfg.tile_width - 2 * cfg.tile_height) > 1e-6) {
+        throw std::runtime_error("This pattern requires rectangular tiles: tile_width == 2 * tile_height.");
+    }
 }

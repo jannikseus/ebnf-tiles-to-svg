@@ -2,40 +2,33 @@
 #include <cmath>
 #include <stdexcept>
 
-void Pattern2A::apply(Floor &floor, const Config &cfg) {
-    const double tile_width = cfg.tile_width;
-    const double tile_height = cfg.tile_height;
+void Pattern2A::apply(Floor &floor, const Config &config) {
 
-    if (tile_width <= 0 || tile_height <= 0) {
-        throw std::runtime_error("Tile width and height must be positive.");
-    }
-    if (std::abs(tile_width - 2 * tile_height) > 1e-6) {
-        throw std::runtime_error("Pattern2B benötigt tile_width = 2 * tile_height");
-    }
+    validatePositiveDimensions(config);
+    validateRectangularTiles(config);
 
-    double current_pos_x = 0, current_pos_y = 0;
-    bool start_vertical = true;
+    const double w = config.tile_width;
+    const double h = config.tile_height;
+    const double col_step = 0.75 * w;
+    const double row_step = 3.0 * h;
 
-    while (current_pos_x < cfg.floor_width) {
-        current_pos_y = 0;
+    bool isVerticalStart = true;
 
-        while (current_pos_y < cfg.floor_height) {
-            if (start_vertical) {
-                floor.addTile({
-                    current_pos_x - tile_width / 4., current_pos_y + tile_height / 2., tile_width, tile_height, 90.
-                });
-                floor.addTile({current_pos_x + tile_width / 2, current_pos_y, tile_width, tile_height, 0.});
+    for (double x = 0; x < config.floor_width; x += col_step) {
+        for (double y = 0; y < config.floor_height; y += row_step) {
+            if (isVerticalStart) {
+                floor.addTile({x - w / 4.0, y + h / 2.0, w, h, 90.0});
+                if (x + 1.5 * w > config.floor_width) {
+                    floor.addTile({x + w / 2.0, y, w / 2, h, 0.0});
+                } else {
+                    floor.addTile({x + w / 2.0, y, w, h, 0.0});
+                }
+                floor.addTile({x + w / 2.0, y + h, w / 2.0, h, 0.0});
             } else {
-                floor.addTile({
-                    current_pos_x - 0.75 * tile_width, current_pos_y + 2 * tile_height, tile_width, tile_height, 0.
-                });
-                floor.addTile({
-                    current_pos_x, current_pos_y + 1.5 * tile_height, tile_width, tile_height, 90.
-                });
+                floor.addTile({x - 0.75 * w, y + 2.0 * h, w, h, 0.0});
+                floor.addTile({x, y + 1.5 * h, w, h, 90.0});
             }
-            current_pos_y += 3 * tile_height;
         }
-        start_vertical = !start_vertical;
-        current_pos_x += 0.75 * tile_width;
+        isVerticalStart = !isVerticalStart;
     }
 }
