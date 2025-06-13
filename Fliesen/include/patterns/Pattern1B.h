@@ -3,5 +3,5 @@
 
 class Pattern1B final : public Pattern {
 public:
-    void apply(Floor &floor, const Config &cfg) override;
+    void apply(Floor &floor, const Config &config) override;
 };
