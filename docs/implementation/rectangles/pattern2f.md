@@ -18,41 +18,47 @@ ist.
 
 ## 🔁 Algorithmus (Pseudocode)
 
-```text
-shift = false
-for y in 0..floor_height step h:
-    offset_x = shift ? 0.75 × w : w
 
-    wenn offset_x > 0:
-        platziere Teilfliese bei (0, y)
+??? "Pseudocode anzeigen"
 
-    for x in offset_x bis floor_width step w:
-        platziere Fliese mit Breite = min(w, floor_width - x)
-
-    shift = !shift
-```
+    ```text
+    shift = false
+    for y in 0..floor_height step h:
+        offset_x = shift ? 0.75 × w : w
+    
+        wenn offset_x > 0:
+            platziere Teilfliese bei (0, y)
+    
+        for x in offset_x bis floor_width step w:
+            platziere Fliese mit Breite = min(w, floor_width - x)
+    
+        shift = !shift
+    ```
 
 ---
 
 ## 💡 C++-Implementierung (Auszug)
 
-```cpp
-while (y < config.floor_height) {
-    const double offset_x = shift ? shift_offset : w;
 
-    if (offset_x > 1e-6) {
-        floor.addTile({0.0, y, offset_x, h, 0.0});
+??? "C++-Auszug anzeigen"
+
+    ```cpp
+    while (y < config.floor_height) {
+        const double offset_x = shift ? shift_offset : w;
+    
+        if (offset_x > 1e-6) {
+            floor.addTile({0.0, y, offset_x, h, 0.0});
+        }
+    
+        for (double x = offset_x; x < config.floor_width; x += w) {
+            const double width = std::min(w, config.floor_width - x);
+            floor.addTile({x, y, width, h, 0.0});
+        }
+    
+        shift = !shift;
+        y += h;
     }
-
-    for (double x = offset_x; x < config.floor_width; x += w) {
-        const double width = std::min(w, config.floor_width - x);
-        floor.addTile({x, y, width, h, 0.0});
-    }
-
-    shift = !shift;
-    y += h;
-}
-```
+    ```
 
 ---
 

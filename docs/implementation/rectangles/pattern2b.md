@@ -19,37 +19,40 @@ Wechselmuster ergibt.
 
 ## 🔁 Algorithmus (Pseudocode)
 
-```text
-for y in 0..floor_height step 2 × h:
-    for x in 0..floor_width step w:
-        if vertikal:
-            platziere 2 vertikale Fliesen (rotated 90°)
-        else:
-            platziere 2 horizontale Fliesen
-        vertikal = !vertikal
-    vertikal = !vertikal // auch zwischen den Zeilen wechseln
-```
+??? "Pseudocode anzeigen"
+
+    ```text
+    for y in 0..floor_height step 2 × h:
+        for x in 0..floor_width step w:
+            if vertikal:
+                platziere 2 vertikale Fliesen (rotated 90°)
+            else:
+                platziere 2 horizontale Fliesen
+            vertikal = !vertikal
+        vertikal = !vertikal // auch zwischen den Zeilen wechseln
+    ```
 
 ---
 
 ## 💡 C++-Implementierung (Auszug)
 
-```cpp
-for (double y = 0; y < config.floor_height; y += step_y) {
-    for (double x = 0; x < config.floor_width; x += step_x) {
-        if (verticalTile) {
-            floor.addTile({x - x_offset, y + h / 2, w, h, 90.0});
-            floor.addTile({x - x_offset + h, y + h / 2, w, h, 90.0});
-            verticalTile = false;
-        } else {
-            floor.addTile({x, y, w, h, 0.0});
-            floor.addTile({x, y + h, w, h, 0.0});
-            verticalTile = true;
+??? "C++-Auszug anzeigen"
+    ```text
+    for (double y = 0; y < config.floor_height; y += step_y) {
+        for (double x = 0; x < config.floor_width; x += step_x) {
+            if (verticalTile) {
+                floor.addTile({x - x_offset, y + h / 2, w, h, 90.0});
+                floor.addTile({x - x_offset + h, y + h / 2, w, h, 90.0});
+                verticalTile = false;
+            } else {
+                floor.addTile({x, y, w, h, 0.0});
+                floor.addTile({x, y + h, w, h, 0.0});
+                verticalTile = true;
+            }
         }
+        verticalTile = !verticalTile;
     }
-    verticalTile = !verticalTile;
-}
-```
+    ```
 
 ---
 

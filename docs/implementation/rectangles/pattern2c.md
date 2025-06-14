@@ -21,39 +21,45 @@ Die Zeilen sind dadurch symmetrisch verschränkt – ein versetztes, blockartige
 
 ## 🔁 Algorithmus (Pseudocode)
 
-```text
-evenRow = true
-for y in 0..floor_height step 2 × h:
-    for x in 0..floor_width step 1.5 × w:
-        if evenRow:
-            platziere 2 horizontale Fliesen (übereinander)
-            platziere 1 vertikale Fliese rechts (rotiert 90°)
-        else:
-            platziere 1 vertikale Fliese links (rotiert 90°)
-            platziere 2 horizontale Fliesen rechts
-    evenRow = !evenRow
-```
+
+??? "Pseudocode anzeigen"
+
+    ```text
+    evenRow = true
+    for y in 0..floor_height step 2 × h:
+        for x in 0..floor_width step 1.5 × w:
+            if evenRow:
+                platziere 2 horizontale Fliesen (übereinander)
+                platziere 1 vertikale Fliese rechts (rotiert 90°)
+            else:
+                platziere 1 vertikale Fliese links (rotiert 90°)
+                platziere 2 horizontale Fliesen rechts
+        evenRow = !evenRow
+    ```
 
 ---
 
 ## 💡 C++-Implementierung (Auszug)
 
-```cpp
-for (double y = 0; y < config.floor_height; y += step_y) {
-    for (double x = 0; x < config.floor_width; x += step_x) {
-        if (evenRow) {
-            floor.addTile({x, y, w, h, 0.0});
-            floor.addTile({x, y + h, w, h, 0.0});
-            floor.addTile({x + 0.75 * w, y + 0.5 * h, w, h, 90.0});
-        } else {
-            floor.addTile({x - 0.25 * w, y + 0.5 * h, w, h, 90.0});
-            floor.addTile({x + 0.5 * w, y, w, h, 0.0});
-            floor.addTile({x + 0.5 * w, y + h, w, h, 0.0});
+
+??? "C++-Auszug anzeigen"
+
+    ```cpp
+    for (double y = 0; y < config.floor_height; y += step_y) {
+        for (double x = 0; x < config.floor_width; x += step_x) {
+            if (evenRow) {
+                floor.addTile({x, y, w, h, 0.0});
+                floor.addTile({x, y + h, w, h, 0.0});
+                floor.addTile({x + 0.75 * w, y + 0.5 * h, w, h, 90.0});
+            } else {
+                floor.addTile({x - 0.25 * w, y + 0.5 * h, w, h, 90.0});
+                floor.addTile({x + 0.5 * w, y, w, h, 0.0});
+                floor.addTile({x + 0.5 * w, y + h, w, h, 0.0});
+            }
         }
+        evenRow = !evenRow;
     }
-    evenRow = !evenRow;
-}
-```
+    ```
 
 ---
 

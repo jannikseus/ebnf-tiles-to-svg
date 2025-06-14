@@ -19,43 +19,49 @@ eingebettet sind. Das Raster wiederholt sich in X- und Y-Richtung alle `3 × l`.
 
 ## 🔁 Algorithmus (Pseudocode)
 
-```text
-for y from 0 to floor_height step 3 * l:
-    for x from 0 to floor_width step 3 * l:
-        platziere 9 große Fliesen rund um das Zentrum
-        platziere 4 kleine Fliesen an definierten Positionen im Zentrum
-```
+
+??? "Pseudocode anzeigen"
+
+    ```text
+    for y from 0 to floor_height step 3 * l:
+        for x from 0 to floor_width step 3 * l:
+            platziere 9 große Fliesen rund um das Zentrum
+            platziere 4 kleine Fliesen an definierten Positionen im Zentrum
+    ```
 
 ---
 
 ## 💡 C++-Implementierung (Ausschnitt)
 
-```cpp
-while (y <= config.floor_height) {
-    double x = 0;
-    while (x <= config.floor_width) {
-        // Große Fliesen
-        floor.addTile({x - 0.5 * l, y - 0.5 * l, l, l, 0.0});
-        floor.addTile({x + l, y * l, l, l, 0.0});
-        floor.addTile({x, y + 0.5 * l, l, l, 0.0});
-        floor.addTile({x - 0.5 * l, y + 1.5 * l, l, l, 0.0});
-        floor.addTile({x + l, y + l, l, l, 0.0});
-        floor.addTile({x + 2 * l, y + 0.5 * l, l, l, 0.0});
-        floor.addTile({x + 0.5 * l, y + 2 * l, l, l, 0.0});
-        floor.addTile({x + 1.5 * l, y + 2 * l, l, l, 0.0});
-        floor.addTile({x + l, y + 3 * l, l, l, 0.0});
 
-        // Kleine Fliesen
-        floor.addTile({x + 0.5 * l, y, 0.5 * l, 0.5 * l, 0.0});
-        floor.addTile({x + 2 * l, y, 0.5 * l, 0.5 * l, 0.0});
-        floor.addTile({x + 0.5 * l, y + 1.5 * l, 0.5 * l, 0.5 * l, 0.0});
-        floor.addTile({x + 2 * l, y + 1.5 * l, 0.5 * l, 0.5 * l, 0.0});
+??? "C++-Auszug anzeigen"
 
-        x += 3 * l;
+    ```cpp
+    while (y <= config.floor_height) {
+        double x = 0;
+        while (x <= config.floor_width) {
+            // Große Fliesen
+            floor.addTile({x - 0.5 * l, y - 0.5 * l, l, l, 0.0});
+            floor.addTile({x + l, y * l, l, l, 0.0});
+            floor.addTile({x, y + 0.5 * l, l, l, 0.0});
+            floor.addTile({x - 0.5 * l, y + 1.5 * l, l, l, 0.0});
+            floor.addTile({x + l, y + l, l, l, 0.0});
+            floor.addTile({x + 2 * l, y + 0.5 * l, l, l, 0.0});
+            floor.addTile({x + 0.5 * l, y + 2 * l, l, l, 0.0});
+            floor.addTile({x + 1.5 * l, y + 2 * l, l, l, 0.0});
+            floor.addTile({x + l, y + 3 * l, l, l, 0.0});
+    
+            // Kleine Fliesen
+            floor.addTile({x + 0.5 * l, y, 0.5 * l, 0.5 * l, 0.0});
+            floor.addTile({x + 2 * l, y, 0.5 * l, 0.5 * l, 0.0});
+            floor.addTile({x + 0.5 * l, y + 1.5 * l, 0.5 * l, 0.5 * l, 0.0});
+            floor.addTile({x + 2 * l, y + 1.5 * l, 0.5 * l, 0.5 * l, 0.0});
+    
+            x += 3 * l;
+        }
+        y += 3 * l;
     }
-    y += 3 * l;
-}
-```
+    ```
 
 ---
 

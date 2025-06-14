@@ -17,50 +17,56 @@ Das Ergebnis ist ein „diagonales“ Layout, das an ein Treppenmuster erinnert.
 
 ## 🔁 Algorithmus (Pseudocode)
 
-```text
-block_index = 0
-for y from 0 to floor_height step 2 * l:
-    shift_x = block_index * 0.5 * l
-    shift_y = 0
 
-    for x from 0 to floor_width step 2 * l:
-        platziere 2×2 Block bei (x + shift_x, y - shift_y)
-        shift_y += 0.5 * l
+??? "Pseudocode anzeigen"
 
-    block_index += 1
-    ggf. Zurücksetzen von block_index
-```
+    ```text
+    block_index = 0
+    for y from 0 to floor_height step 2 * l:
+        shift_x = block_index * 0.5 * l
+        shift_y = 0
+    
+        for x from 0 to floor_width step 2 * l:
+            platziere 2×2 Block bei (x + shift_x, y - shift_y)
+            shift_y += 0.5 * l
+    
+        block_index += 1
+        ggf. Zurücksetzen von block_index
+    ```
 
 ---
 
 ## 💡 C++-Implementierung (Ausschnitt)
 
-```cpp
-while (y <= config.floor_height) {
-    const double shift_x = block_index * 0.5 * l;
 
-    double x = 0.0;
-    double shift_y = 0.0;
+??? "C++-Auszug anzeigen"
 
-    while (x <= config.floor_width) {
-        floor.addTile({x + shift_x, y - shift_y, l, l, 0.0});
-        floor.addTile({x + shift_x + l, y - shift_y, l, l, 0.0});
-        floor.addTile({x + shift_x, y + l - shift_y, l, l, 0.0});
-        floor.addTile({x + shift_x + l, y + l - shift_y, l, l, 0.0});
-
-        x += 2 * l;
-        shift_y += 0.5 * l;
+    ```cpp
+    while (y <= config.floor_height) {
+        const double shift_x = block_index * 0.5 * l;
+    
+        double x = 0.0;
+        double shift_y = 0.0;
+    
+        while (x <= config.floor_width) {
+            floor.addTile({x + shift_x, y - shift_y, l, l, 0.0});
+            floor.addTile({x + shift_x + l, y - shift_y, l, l, 0.0});
+            floor.addTile({x + shift_x, y + l - shift_y, l, l, 0.0});
+            floor.addTile({x + shift_x + l, y + l - shift_y, l, l, 0.0});
+    
+            x += 2 * l;
+            shift_y += 0.5 * l;
+        }
+    
+        y += 2 * l;
+    
+        if (block_index > config.floor_width / l * 0.625) {
+            block_index = 0;
+        } else {
+            block_index += 1;
+        }
     }
-
-    y += 2 * l;
-
-    if (block_index > config.floor_width / l * 0.625) {
-        block_index = 0;
-    } else {
-        block_index += 1;
-    }
-}
-```
+    ```
 
 ---
 

@@ -18,41 +18,47 @@ Falls durch den Versatz am Anfang der Zeile eine Lücke entsteht, wird diese mit
 
 ## 🔁 Algorithmus (Pseudocode)
 
-```text
-offset_factor = 0.0
-for y in 0..floor_height step h:
-    offset_x = offset_factor × w
 
-    wenn offset_x > 0:
-        platziere Teilfliese bei (0, y)
+??? "Pseudocode anzeigen"
 
-    for x in offset_x bis floor_width step w:
-        platziere Fliese mit Breite = min(w, floor_width - x)
-
-    offset_factor = (offset_factor + 0.25) mod 1.0
-```
+    ```text
+    offset_factor = 0.0
+    for y in 0..floor_height step h:
+        offset_x = offset_factor × w
+    
+        wenn offset_x > 0:
+            platziere Teilfliese bei (0, y)
+    
+        for x in offset_x bis floor_width step w:
+            platziere Fliese mit Breite = min(w, floor_width - x)
+    
+        offset_factor = (offset_factor + 0.25) mod 1.0
+    ```
 
 ---
 
 ## 💡 C++-Implementierung (Auszug)
 
-```cpp
-while (y < config.floor_height) {
-    const double offset_x = offset_factor * w;
 
-    if (offset_x > 1e-6) {
-        floor.addTile({0.0, y, offset_x, h, 0.0});
+??? "C++-Auszug anzeigen"
+
+    ```cpp
+    while (y < config.floor_height) {
+        const double offset_x = offset_factor * w;
+    
+        if (offset_x > 1e-6) {
+            floor.addTile({0.0, y, offset_x, h, 0.0});
+        }
+    
+        for (double x = offset_x; x < config.floor_width; x += w) {
+            const double tile_w = std::min(w, config.floor_width - x);
+            floor.addTile({x, y, tile_w, h, 0.0});
+        }
+    
+        offset_factor = std::fmod(offset_factor + 0.25, 1.0);
+        y += h;
     }
-
-    for (double x = offset_x; x < config.floor_width; x += w) {
-        const double tile_w = std::min(w, config.floor_width - x);
-        floor.addTile({x, y, tile_w, h, 0.0});
-    }
-
-    offset_factor = std::fmod(offset_factor + 0.25, 1.0);
-    y += h;
-}
-```
+    ```
 
 ---
 

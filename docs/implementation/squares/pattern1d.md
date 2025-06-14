@@ -20,45 +20,51 @@ Die Fliesen sind quadratisch und es gibt keine Rotation.
 
 ## 🔁 Algorithmus (Pseudocode)
 
-```text
-// Erste Reihe (oben)
-für jede Spalte:
-    platziere Fliese bei (x, 0)
 
-// Erste Spalte (links)
-für jede Zeile ab 1:
-    platziere Fliese bei (0, y)
+??? "Pseudocode anzeigen"
 
-// Innenbereich in 5×5-Blöcken
-für row in 1..rows step 5:
-    für col in 1..cols step 5:
-        für jeden (dx, dy) im Musteroffset:
-            platziere Fliese bei (col * l + dx, row * l + dy) falls innerhalb des Bodens
-```
+    ```text
+    // Erste Reihe (oben)
+    für jede Spalte:
+        platziere Fliese bei (x, 0)
+    
+    // Erste Spalte (links)
+    für jede Zeile ab 1:
+        platziere Fliese bei (0, y)
+    
+    // Innenbereich in 5×5-Blöcken
+    für row in 1..rows step 5:
+        für col in 1..cols step 5:
+            für jeden (dx, dy) im Musteroffset:
+                platziere Fliese bei (col * l + dx, row * l + dy) falls innerhalb des Bodens
+    ```
 
 ---
 
 ## 💡 C++-Implementierung (Auszug)
 
-```cpp
-// Beispiel für Platzierung der Innenfliesen
-for (int row = 1; row <= rows; row += 5) {
-    for (int col = 1; col <= cols; col += 5) {
-        double baseX = col * tile_length;
-        double baseY = row * tile_length;
 
-        for (const auto &[dx, dy] : patternOffsets) {
-            double x = baseX + dx;
-            double y = baseY + dy;
+??? "C++-Auszug anzeigen"
 
-            if (x >= 0 && x + tile_length <= cfg.floor_width &&
-                y >= 0 && y + tile_length <= cfg.floor_height) {
-                floor.addTile({x, y, tile_length, tile_length, 0.0});
+    ```cpp
+    // Beispiel für Platzierung der Innenfliesen
+    for (int row = 1; row <= rows; row += 5) {
+        for (int col = 1; col <= cols; col += 5) {
+            double baseX = col * tile_length;
+            double baseY = row * tile_length;
+    
+            for (const auto &[dx, dy] : patternOffsets) {
+                double x = baseX + dx;
+                double y = baseY + dy;
+    
+                if (x >= 0 && x + tile_length <= cfg.floor_width &&
+                    y >= 0 && y + tile_length <= cfg.floor_height) {
+                    floor.addTile({x, y, tile_length, tile_length, 0.0});
+                }
             }
         }
     }
-}
-```
+    ```
 
 ---
 

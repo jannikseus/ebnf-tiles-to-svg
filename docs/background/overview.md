@@ -43,17 +43,17 @@ laden.
 Die Musterlogik selbst (z.B. Pattern 1A, 1B) ist **fest im Code als eigene C++-Klassen implementiert**. Die JSON-Datei
 dient lediglich zur **Auswahl des Musters und Konfiguration der Parameter**.
 
-Ein Beispielausschnitt:
+??? "Beispielausschnitt anzeigen"
 
-```json
-{
-  "pattern": "1B",
-  "tile_width": 30,
-  "tile_height": 30,
-  "floor_width": 300,
-  "floor_height": 200
-}
-```
+    ```json
+    {
+      "pattern": "1B",
+      "tile_width": 30,
+      "tile_height": 30,
+      "floor_width": 300,
+      "floor_height": 200
+    }
+    ```
 
 Basierend auf "pattern": `"1B"` wird intern die entsprechende Klasse `Pattern1B` instanziiert und auf den Boden angewendet.
 

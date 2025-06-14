@@ -1,7 +1,6 @@
 # Pattern 2A – Rechtecke mit quadratischen Einlagen
 
-Dieses Kapitel beschreibt Pattern 2A, ein unregelmäßig versetztes Fliesenmuster mit **rechteckigen Fliesen** und *
-*wechselnder Rotation**. Die Anordnung variiert zwischen vertikalen und horizontalen Startpositionen in jeder Spalte.
+Dieses Kapitel beschreibt Pattern 2A, ein unregelmäßig versetztes Fliesenmuster mit **rechteckigen Fliesen** und **wechselnder Rotation**. Die Anordnung variiert zwischen vertikalen und horizontalen Startpositionen in jeder Spalte.
 
 ---
 
@@ -19,41 +18,45 @@ Die Spalten sind versetzt und folgen einem periodischen Raster, bei dem sich all
 
 ## 🔁 Algorithmus (Pseudocode)
 
-```text
-for x from 0 to floor_width step 0.75 × w:
-    for y from 0 to floor_height step 3 × h:
-        if vertikal_start:
-            platziere vertikale Fliese (rotated 90°)
-            platziere horizontale(n) Fliese(n)
-        else:
-            platziere horizontale Fliese
-            platziere vertikale Fliese
-    vertikal_start = !vertikal_start
-```
+??? "Pseudocode anzeigen"
+
+    ```text
+    for x from 0 to floor_width step 0.75 × w:
+        for y from 0 to floor_height step 3 × h:
+            if vertikal_start:
+                platziere vertikale Fliese (rotated 90°)
+                platziere horizontale(n) Fliese(n)
+            else:
+                platziere horizontale Fliese
+                platziere vertikale Fliese
+        vertikal_start = !vertikal_start
+    ```
 
 ---
 
 ## 💡 C++-Implementierung (Auszug)
 
-```cpp
-for (double x = 0; x < config.floor_width; x += col_step) {
-    for (double y = 0; y < config.floor_height; y += row_step) {
-        if (isVerticalStart) {
-            floor.addTile({x - w / 4.0, y + h / 2.0, w, h, 90.0});
-            if (x + 1.5 * w > config.floor_width) {
-                floor.addTile({x + w / 2.0, y, w / 2, h, 0.0});
+??? "C++-Auszug anzeigen"
+
+    ```cpp
+    for (double x = 0; x < config.floor_width; x += col_step) {
+        for (double y = 0; y < config.floor_height; y += row_step) {
+            if (isVerticalStart) {
+                floor.addTile({x - w / 4.0, y + h / 2.0, w, h, 90.0});
+                if (x + 1.5 * w > config.floor_width) {
+                    floor.addTile({x + w / 2.0, y, w / 2, h, 0.0});
+                } else {
+                    floor.addTile({x + w / 2.0, y, w, h, 0.0});
+                }
+                floor.addTile({x + w / 2.0, y + h, w / 2.0, h, 0.0});
             } else {
-                floor.addTile({x + w / 2.0, y, w, h, 0.0});
+                floor.addTile({x - 0.75 * w, y + 2.0 * h, w, h, 0.0});
+                floor.addTile({x, y + 1.5 * h, w, h, 90.0});
             }
-            floor.addTile({x + w / 2.0, y + h, w / 2.0, h, 0.0});
-        } else {
-            floor.addTile({x - 0.75 * w, y + 2.0 * h, w, h, 0.0});
-            floor.addTile({x, y + 1.5 * h, w, h, 90.0});
         }
+        isVerticalStart = !isVerticalStart;
     }
-    isVerticalStart = !isVerticalStart;
-}
-```
+    ```
 
 ---
 

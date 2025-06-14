@@ -38,21 +38,21 @@ Charakteristik:
 
 ### Beschreibung:
 
-Wie Pattern 1A, aber jeder neue Block wird um `0.5*tile_length` in Y-Richtung nach oben versetzt – ergibt ein
+Wie Pattern 1A, aber jeder neue Block wird um `0.5 * tile_length` in Y-Richtung nach oben versetzt – ergibt ein
 „steigendes“ diagonales Muster.
 
-### Pseudocode:
+??? "Pseudocode anzeigen"
 
-```
-for row in 0..:
-    shift_y = row * 0.5 * tile_length
-    for col in 0..:
-        x = col * 2 * tile_length
-        y = row * 2 * tile_length + shift_y
-        platziere 2x2 Block bei (x, y)
-```
+    ```python
+    for row in 0..:
+        shift_y = row * 0.5 * tile_length
+        for col in 0..:
+            x = col * 2 * tile_length
+            y = row * 2 * tile_length + shift_y
+            platziere 2x2 Block bei (x, y)
+    ```
 
----
 ## 🧠 Ausblick: Formale Beschreibung (EBNF)
+
 Die verschiedenen Patterns können alternativ auch formal beschrieben werden, z. B. mit einer EBNF-ähnlichen Grammatik.
 Diese Darstellung folgt im nächsten Kapitel, wenn alle Patterns eingeführt wurden.
