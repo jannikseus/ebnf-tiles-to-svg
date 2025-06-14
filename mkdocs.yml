@@ -34,7 +34,7 @@ nav:
   - Theorie:
       - Überblick: background/overview.md
       - Algorithmen & EBNF: background/algorithms.md
-  - implementation:
+  - Implementierung:
       - Übersicht: implementation/overview.md
       - Einfaches Rechteck-Muster: implementation/minimal_example.md
       - Quadratische Muster:
