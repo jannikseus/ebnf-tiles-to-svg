@@ -22,12 +22,12 @@ Neben dem praktischen Nutzen dient das Projekt auch als Lernbeispiel für:
 
 Diese Dokumentation gliedert sich in folgende Themen:
 
-- **[Voraussetzungen](01-voraussetzungen.md):** Technische Umgebung, Tools, C++ Version
-- **[Theorie](theorie/ueberblick.md):** Hintergrundwissen zu Fliesenmustern und eingesetzten Algorithmen
-- **[Implementierung](implementierung/uebersicht.md):** Architektur, exemplarische Muster, Codebeispiele
-- **[Ausgabeformate](ausgabe.md):** Erklärung der erzeugten CSV- und SVG-Dateien
-- **[Nutzen](nutzen.md):** Einsatzmöglichkeiten, Erweiterungsideen
-- **[Literatur](literatur.md):** Fachliche und technische Quellen
+- **[Voraussetzungen](01-prerequisites.md):** Technische Umgebung, Tools, C++ Version
+- **[Theorie](background/overview.md):** Hintergrundwissen zu Fliesenmustern und eingesetzten Algorithmen
+- **[Implementierung](implementation/overview.md):** Architektur, exemplarische Muster, Codebeispiele
+- **[Ausgabeformate](02-output.md):** Erklärung der erzeugten CSV- und SVG-Dateien
+- **[Nutzen](03-use-cases.md):** Einsatzmöglichkeiten, Erweiterungsideen
+- **[Literatur](04-literature.md):** Fachliche und technische Quellen
 
 ---
 

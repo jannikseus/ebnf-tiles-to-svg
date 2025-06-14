@@ -30,17 +30,29 @@ theme:
 
 nav:
   - Startseite: index.md
-  - Voraussetzungen: 01-voraussetzungen.md
+  - Voraussetzungen: 01-prerequisites.md
   - Theorie:
-      - Überblick: theorie/ueberblick.md
-      - Algorithmen & EBNF: theorie/algorithmen.md
-  - Implementierung:
-      - Übersicht: implementierung/uebersicht.md
-      - Einfaches Rechteck-Muster: implementierung/beispiel_rect.md
-      - Pattern 1A & 1B: implementierung/pattern1a_1b.md
-  - Ausgabeformate: ausgabe.md
-  - Nutzen & Ausblick: nutzen.md
-  - Literatur: literatur.md
+      - Überblick: background/overview.md
+      - Algorithmen & EBNF: background/algorithms.md
+  - implementation:
+      - Übersicht: implementation/overview.md
+      - Einfaches Rechteck-Muster: implementation/minimal_example.md
+      - Quadratische Muster:
+          - Pattern 1A: implementation/squares/pattern1a.md
+          - Pattern 1B: implementation/squares/pattern1b.md
+          - Pattern 1C: implementation/squares/pattern1c.md
+          - Pattern 1D: implementation/squares/pattern1d.md
+      - Rechteckige Muster:
+          - Pattern 2A: implementation/rectangles/pattern2a.md
+          - Pattern 2B: implementation/rectangles/pattern2b.md
+          - Pattern 2C: implementation/rectangles/pattern2c.md
+          - Pattern 2D: implementation/rectangles/pattern2d.md
+          - Pattern 2E: implementation/rectangles/pattern2e.md
+          - Pattern 2F: implementation/rectangles/pattern2f.md
+  - Ausgabeformate: 02-output.md
+  - Nutzen & Ausblick: 03-use-cases.md
+  - Literatur: 04-literature.md
+  - Glossar: 05-glossary.md
 
 markdown_extensions:
   - toc:
