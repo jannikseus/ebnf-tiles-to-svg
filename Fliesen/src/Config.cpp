@@ -9,18 +9,18 @@ Config Config::fromJson(const std::string &filename) {
     if (!ifs) {
         throw std::runtime_error("Cannot open config file: " + filename);
     }
-    json j;
-    ifs >> j;
+    json json;
+    ifs >> json;
 
     Config cfg;
-    cfg.floor_width = j.at("floor_width").get<double>();
-    cfg.floor_height = j.at("floor_height").get<double>();
-    cfg.tile_width = j.at("tile_width").get<double>();
-    cfg.tile_height = j.at("tile_height").get<double>();
-    cfg.pattern = to_pattern_type(j.at("pattern").get<std::string>());
-    cfg.angle_offset = j.value("angle_offset", 0.0);
-    cfg.output_csv = j.at("output_csv").get<std::string>();
-    cfg.output_svg = j.at("output_svg").get<std::string>();
+    cfg.floor_width = json.at("floor_width").get<double>();
+    cfg.floor_height = json.at("floor_height").get<double>();
+    cfg.tile_width = json.at("tile_width").get<double>();
+    cfg.tile_height = json.at("tile_height").get<double>();
+    cfg.pattern = to_pattern_type(json.at("pattern").get<std::string>());
+    cfg.angle_offset = json.value("angle_offset", 0.0);
+    cfg.output_csv = json.at("output_csv").get<std::string>();
+    cfg.output_svg = json.at("output_svg").get<std::string>();
 
     // Validierung
     if (cfg.floor_width <= 0 || cfg.floor_height <= 0 ||

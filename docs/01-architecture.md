@@ -1,6 +1,8 @@
 # Architektur der Anwendung
 
-Dieses Kapitel beschreibt die Softwarearchitektur der Fliesenanwendung, einschließlich des modularen Aufbaus, zentraler Komponenten und der Interaktion zwischen ihnen. Ziel ist es, die Wartbarkeit, Erweiterbarkeit und Wiederverwendbarkeit der Software zu fördern.
+Dieses Kapitel beschreibt die Softwarearchitektur der Fliesenanwendung, einschließlich des modularen Aufbaus, zentraler
+Komponenten und der Interaktion zwischen ihnen. Ziel ist es, die Wartbarkeit, Erweiterbarkeit und Wiederverwendbarkeit
+der Software zu fördern.
 
 ---
 
@@ -8,39 +10,38 @@ Dieses Kapitel beschreibt die Softwarearchitektur der Fliesenanwendung, einschli
 
 Die Anwendung ist in folgende Hauptkomponenten untergliedert:
 
-| Modul          | Aufgabe                                                       |
-|----------------|---------------------------------------------------------------|
-| `main.cpp`     | Einstiegspunkt, steuert Konfigurationsladevorgang und Pattern |
-| `Config`       | Liest JSON-Konfiguration, stellt Parameter bereit             |
-| `Floor`        | Verwalter der Bodenfläche, enthält alle platzierten Fliesen   |
-| `Tile`         | Repräsentiert eine einzelne Fliese mit Position, Größe, Rotation |
-| `Pattern`      | Abstrakte Schnittstelle für Musterklassen                     |
-| `PatternX`     | Konkrete Implementierungen (z. B. Pattern1A, Pattern2C, …)     |
-| `PatternFactory` | Liefert zur Laufzeit das passende Pattern-Objekt anhand der Konfiguration |
-| `Floor::writeCsv` / `writeSvg` | Exportieren das Ergebnis als CSV- bzw. SVG-Datei |
+| Modul                          | Aufgabe                                                                   |
+|--------------------------------|---------------------------------------------------------------------------|
+| `main.cpp`                     | Einstiegspunkt, steuert Konfigurationsladevorgang und Pattern             |
+| `Config`                       | Liest JSON-Konfiguration, stellt Parameter bereit                         |
+| `Floor`                        | Verwalter der Bodenfläche, enthält alle platzierten Fliesen               |
+| `Tile`                         | Repräsentiert eine einzelne Fliese mit Position, Größe, Rotation          |
+| `Pattern`                      | Abstrakte Schnittstelle für Musterklassen                                 |
+| `PatternX`                     | Konkrete Implementierungen (z.B. Pattern1A, Pattern2C, …)                 |
+| `PatternFactory`               | Liefert zur Laufzeit das passende Pattern-Objekt anhand der Konfiguration |
+| `Floor::writeCsv` / `writeSvg` | Exportieren das Ergebnis als CSV- bzw. SVG-Datei                          |
 
 ---
 
-## 🧩 Pattern-Architektur (Factory Pattern)
+## 🏭 Factory Pattern
 
-Die Pattern-Klassen folgen einem einheitlichen Interface:
+Die Erstellung konkreter Musterobjekte erfolgt über das Factory Pattern.  
+Die Klasse `PatternFactory` nimmt einen Musterbezeichner (z. B. `"1A"`, `"1B"`) entgegen und gibt ein passendes Objekt
+vom Typ `Pattern` zurück.
 
-```cpp
-class Pattern {
-public:
-    virtual void apply(Floor &floor, const Config &config) = 0;
-    virtual ~Pattern() = default;
-};
-```
+**Vorteile:**
 
-Die konkrete Auswahl erfolgt zur Laufzeit über eine zentrale Factory:
+- Gute Erweiterbarkeit
+- Geringe Kopplung zwischen `main` und konkreten Pattern-Klassen
+- Austauschbarkeit zur Laufzeit
 
-```cpp
-auto pattern = PatternFactory::create(config.getPatternName());
-pattern->apply(floor, config);
-```
+---
 
-→ **Vorteil**: Neue Pattern können unabhängig entwickelt und dynamisch eingebunden werden.
+## 🧩 UML-Diagramm
+
+Das folgende Klassendiagramm zeigt die wichtigsten Beziehungen zwischen den zentralen Klassen:
+
+![UML-Diagramm](../res/uml/uml-diagram.png)
 
 ---
 
@@ -69,4 +70,6 @@ Die bestehenden Komponenten bleiben dabei unverändert – das ist ein zentrales
 
 ## 📌 Fazit
 
-Die Software folgt einem **modularen, objektorientierten Entwurf**, bei dem jedes Pattern kapselbar und austauschbar ist. Durch die Trennung von Konfiguration, Logik und Ausgabe ist die Anwendung klar strukturiert und einfach zu erweitern.
+Die Software folgt einem **modularen, objektorientierten Entwurf**, bei dem jedes Pattern kapselbar und austauschbar
+ist. Durch die Trennung von Konfiguration, Logik und Ausgabe ist die Anwendung klar strukturiert und einfach zu
+erweitern.

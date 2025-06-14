@@ -47,24 +47,6 @@ jannik-seus/
     - CSV: `Floor::writeCsv(floor, "out/file.csv");`
     - SVG: `Floor::writeSvg(floor, "out/file.svg");`
 
-## 🏭 Factory Pattern
-
-Die Erstellung konkreter Musterobjekte erfolgt über das Factory Pattern.  
-Die Klasse `PatternFactory` nimmt einen Musterbezeichner (z. B. `"1A"`, `"1B"`) entgegen und gibt ein passendes Objekt
-vom Typ `Pattern` zurück.
-
-**Vorteile:**
-
-- Gute Erweiterbarkeit
-- Geringe Kopplung zwischen `main` und konkreten Pattern-Klassen
-- Austauschbarkeit zur Laufzeit
-
-## 🧩 UML-Diagramm
-
-Das folgende Klassendiagramm zeigt die wichtigsten Beziehungen zwischen den zentralen Klassen:
-
-![UML-Diagramm](../res/uml/uml-diagram.png)
-
 ---
 
 Die nächsten Kapitel stellen einzelne Musterklassen und deren Funktionsweise exemplarisch vor.
