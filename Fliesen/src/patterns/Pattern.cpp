@@ -39,20 +39,20 @@ std::unique_ptr<Pattern> Pattern::create(const Config &config) {
     }
 }
 
-void Pattern::validatePositiveDimensions(const Config &cfg) {
-    if (cfg.tile_width <= 0 || cfg.tile_height <= 0) {
+void Pattern::validatePositiveDimensions(const Config &config) {
+    if (config.tile_width <= 0 || config.tile_height <= 0) {
         throw std::runtime_error("Tile width and height must be positive.");
     }
 }
 
-void Pattern::validateSquareTiles(const Config &cfg) {
-    if (cfg.tile_width != cfg.tile_height) {
+void Pattern::validateSquareTiles(const Config &config) {
+    if (config.tile_width != config.tile_height) {
         throw std::runtime_error("This pattern requires square tiles (tile_width == tile_height).");
     }
 }
 
-void Pattern::validateRectangularTiles(const Config &cfg) {
-    if (std::abs(cfg.tile_width - 2 * cfg.tile_height) > 1e-6) {
+void Pattern::validateRectangularTiles(const Config &config) {
+    if (std::abs(config.tile_width - 2 * config.tile_height) > 1e-6) {
         throw std::runtime_error("This pattern requires rectangular tiles: tile_width == 2 * tile_height.");
     }
 }

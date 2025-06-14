@@ -12,22 +12,22 @@ int main(const int argc, char *argv[]) {
 
     try {
         // 1. Config einlesen
-        const Config cfg = Config::fromJson(argv[1]);
+        const Config config = Config::fromJson(argv[1]);
 
         // 2. Floor anlegen
-        Floor floor(cfg.floor_width, cfg.floor_height);
+        Floor floor(config.floor_width, config.floor_height);
 
         // 3. Pattern auswählen und anwenden
-        const auto pattern = Pattern::create(cfg);
-        pattern->apply(floor, cfg);
+        const auto pattern = Pattern::create(config);
+        pattern->apply(floor, config);
 
         // 4. Ausgabe CSV und SVG
         std::filesystem::create_directories("out");
-        floor.writeCsv(cfg.output_csv);
-        floor.writeSvg(cfg.output_svg, cfg.angle_offset);
+        floor.writeCsv(config.output_csv);
+        floor.writeSvg(config.output_svg, config.angle_offset);
 
         std::cout << "Ergebnisse geschrieben nach: "
-                << cfg.output_csv << ", " << cfg.output_svg << "";
+                << config.output_csv << ", " << config.output_svg << "";
     } catch (const std::exception &ex) {
         std::cerr << "Fehler: " << ex.what() << "";
         return 1;

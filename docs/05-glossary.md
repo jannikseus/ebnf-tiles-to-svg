@@ -1,4 +1,4 @@
-# Glossary
+# Glossar
 
 Dieses Glossar enthält wichtige Begriffe, die im Kontext des Fliesenprojekts verwendet werden.
 

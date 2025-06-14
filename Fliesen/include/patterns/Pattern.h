@@ -11,7 +11,7 @@ public:
 
     static std::unique_ptr<Pattern> create(const Config &config);
 
-    static void validatePositiveDimensions(const Config& cfg);
-    static void validateSquareTiles(const Config& cfg);
-    static void validateRectangularTiles(const Config& cfg);
+    static void validatePositiveDimensions(const Config& config);
+    static void validateSquareTiles(const Config& config);
+    static void validateRectangularTiles(const Config& config);
 };

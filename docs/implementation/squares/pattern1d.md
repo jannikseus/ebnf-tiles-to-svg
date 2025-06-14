@@ -57,8 +57,8 @@ Die Fliesen sind quadratisch und es gibt keine Rotation.
                 double x = baseX + dx;
                 double y = baseY + dy;
     
-                if (x >= 0 && x + tile_length <= cfg.floor_width &&
-                    y >= 0 && y + tile_length <= cfg.floor_height) {
+                if (x >= 0 && x + tile_length <= config.floor_width &&
+                    y >= 0 && y + tile_length <= config.floor_height) {
                     floor.addTile({x, y, tile_length, tile_length, 0.0});
                 }
             }

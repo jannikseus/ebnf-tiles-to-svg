@@ -2,9 +2,9 @@
 #include <cmath>
 #include <stdexcept>
 
-void Pattern1C::apply(Floor &floor, const Config &cfg) {
-    const double tile_width = cfg.tile_width;
-    const double tile_height = cfg.tile_height;
+void Pattern1C::apply(Floor &floor, const Config &config) {
+    const double tile_width = config.tile_width;
+    const double tile_height = config.tile_height;
 
     if (tile_width <= 0 || tile_height <= 0) {
         throw std::runtime_error("Tile width and height must be positive.");
@@ -16,10 +16,10 @@ void Pattern1C::apply(Floor &floor, const Config &cfg) {
     double current_pos_x = 0, current_pos_y = 0;
     bool evenRow = true;
 
-    while (current_pos_y < cfg.floor_height) {
+    while (current_pos_y < config.floor_height) {
         current_pos_x = 0;
 
-        while (current_pos_x < cfg.floor_width) {
+        while (current_pos_x < config.floor_width) {
             if (evenRow) {
                 floor.addTile({current_pos_x, current_pos_y, tile_width, tile_height, 0.});
                 floor.addTile({current_pos_x, current_pos_y + tile_height, tile_width, tile_height, 0.});
