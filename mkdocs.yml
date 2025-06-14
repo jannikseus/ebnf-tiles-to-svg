@@ -30,10 +30,11 @@ theme:
 
 nav:
   - Startseite: index.md
-  - Voraussetzungen: 01-prerequisites.md
-  - Theorie:
+  - Voraussetzungen: 00-prerequisites.md
+  - Hintergrund:
       - Überblick: background/overview.md
       - Algorithmen & EBNF: background/algorithms.md
+  - Architektur: 01-architecture.md
   - Implementierung:
       - Übersicht: implementation/overview.md
       - Minimales Quadrat-Muster: implementation/minimal_example.md
