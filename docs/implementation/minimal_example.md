@@ -1,6 +1,6 @@
-# Minimal Example: Vollständiges Rechteckraster
+# Minimales Beispiel: Vollständiges Quadrat-Raster
 
-Dieses Kapitel beschreibt das einfachste mögliche Fliesenmuster: ein lückenloses Rechteckraster ohne Versatz, Rotation
+Dieses Kapitel beschreibt das einfachste mögliche Fliesenmuster: ein lückenloses Quadrat-Raster ohne Versatz, Rotation
 oder Blockbildung. Es dient als Einstieg und Grundlage für alle komplexeren Patterns.
 
 ---
@@ -67,7 +67,7 @@ x,y,width,height,rotation
 
 - einer **SVG-Datei**, die das Flächenraster visuell darstellt
 
-![SVG-Fliesenmuster](../res/fliesen_minimal.svg)
+![SVG-Fliesenmuster](../res/fliesenmuster/fliesen_minimal.svg)
 ---
 
 ## ✅ Fazit

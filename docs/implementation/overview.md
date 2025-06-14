@@ -63,7 +63,7 @@ vom Typ `Pattern` zurück.
 
 Das folgende Klassendiagramm zeigt die wichtigsten Beziehungen zwischen den zentralen Klassen:
 
-![UML-Diagramm](../res/uml-diagram.png)
+![UML-Diagramm](../res/uml/uml-diagram.png)
 
 ---
 

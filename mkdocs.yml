@@ -36,19 +36,19 @@ nav:
       - Algorithmen & EBNF: background/algorithms.md
   - Implementierung:
       - Übersicht: implementation/overview.md
-      - Einfaches Rechteck-Muster: implementation/minimal_example.md
+      - Minimales Quadrat-Muster: implementation/minimal_example.md
       - Quadratische Muster:
-          - Pattern 1A: implementation/squares/pattern1a.md
-          - Pattern 1B: implementation/squares/pattern1b.md
-          - Pattern 1C: implementation/squares/pattern1c.md
-          - Pattern 1D: implementation/squares/pattern1d.md
+          - 1. Flechtmuster: implementation/squares/pattern1a.md
+          - 2. Verschobene Viererblöcke: implementation/squares/pattern1b.md
+          - 3. Rosenspitz: implementation/squares/pattern1c.md
+          - 4. Verschobene Quadrate: implementation/squares/pattern1d.md
       - Rechteckige Muster:
-          - Pattern 2A: implementation/rectangles/pattern2a.md
-          - Pattern 2B: implementation/rectangles/pattern2b.md
-          - Pattern 2C: implementation/rectangles/pattern2c.md
-          - Pattern 2D: implementation/rectangles/pattern2d.md
-          - Pattern 2E: implementation/rectangles/pattern2e.md
-          - Pattern 2F: implementation/rectangles/pattern2f.md
+          - 1. Quadratische Einlagen: implementation/rectangles/pattern2a.md
+          - 2. Blockparkett: implementation/rectangles/pattern2b.md
+          - 3. Dreierblockverband: implementation/rectangles/pattern2c.md
+          - 4. Schwalbenschwanz: implementation/rectangles/pattern2d.md
+          - 5. Viertelverband (abgetreppt): implementation/rectangles/pattern2e.md
+          - 6. Viertelverband: implementation/rectangles/pattern2f.md
   - Ausgabeformate: 02-output.md
   - Nutzen & Ausblick: 03-use-cases.md
   - Literatur: 04-literature.md
