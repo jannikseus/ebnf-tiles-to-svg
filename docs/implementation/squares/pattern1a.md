@@ -1,6 +1,7 @@
 # Pattern 1A – Flechtmuster
 
-Dieses Kapitel beschreibt das sogenannte „Flechtmuster“, das als Pattern 1A im Projekt implementiert ist. Es besteht aus einer Mischung von großen und kleinen quadratischen Fliesen, die in einem wiederkehrenden 3×3-Raster angeordnet werden.
+Dieses Kapitel beschreibt das sogenannte „Flechtmuster“, das als Pattern 1A im Projekt implementiert ist. Es besteht aus
+einer Mischung von großen und kleinen quadratischen Fliesen, die in einem wiederkehrenden 3×3-Raster angeordnet werden.
 
 ---
 
@@ -11,7 +12,8 @@ Pattern 1A basiert auf der Platzierung von:
 - **9 großen Fliesen** (volle Kantenlänge `l × l`)
 - **4 kleinen Fliesen** (halbe Kantenlänge `0.5l × 0.5l`)
 
-pro Rasterblock. Dieses Muster erzeugt eine flechtartige Struktur mit zentralen Lücken, in denen kleinere Fliesen eingebettet sind. Das Raster wiederholt sich in X- und Y-Richtung alle `3 × l`.
+pro Rasterblock. Dieses Muster erzeugt eine flechtartige Struktur mit zentralen Lücken, in denen kleinere Fliesen
+eingebettet sind. Das Raster wiederholt sich in X- und Y-Richtung alle `3 × l`.
 
 ---
 
@@ -68,7 +70,8 @@ tile_l          ::= 'Tile(l, l)'
 tile_half       ::= 'Tile(0.5l, 0.5l)'
 ```
 
-> Diese EBNF-ähnliche Darstellung veranschaulicht den periodischen Aufbau eines Blocks, der aus 9 großen und 4 kleinen Fliesen besteht.
+> Diese EBNF-ähnliche Darstellung veranschaulicht den periodischen Aufbau eines Blocks, der aus 9 großen und 4 kleinen
+> Fliesen besteht.
 
 ---
 
@@ -76,10 +79,12 @@ tile_half       ::= 'Tile(0.5l, 0.5l)'
 
 Pattern 1A ist **periodisch** – jeder Block hat die Größe `3 × l` in X- und Y-Richtung.  
 Ein **Block** besteht aus exakt **13 Fliesen**:
+
 - 9 große (`l × l`)
 - 4 kleine (`0.5l × 0.5l`)
 
 Die Wiederholung erfolgt rasterweise:
+
 - Horizontal: `x += 3 * l`
 - Vertikal: `y += 3 * l`
 

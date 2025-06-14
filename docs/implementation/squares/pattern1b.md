@@ -1,12 +1,14 @@
 # Pattern 1B – Verschobene Viererblöcke
 
-Dieses Kapitel beschreibt Pattern 1B, bei dem 2×2-Blöcke schräg über die Fläche gestaffelt werden. Durch einen stetig zunehmenden Versatz entsteht eine diagonale, treppenartige Struktur.
+Dieses Kapitel beschreibt Pattern 1B, bei dem 2×2-Blöcke schräg über die Fläche gestaffelt werden. Durch einen stetig
+zunehmenden Versatz entsteht eine diagonale, treppenartige Struktur.
 
 ---
 
 ## 🧱 Beschreibung
 
-Pattern 1B basiert auf der periodischen Wiederholung von **2×2-Blöcken**, also jeweils vier gleich großen Fliesen (`l × l`), die rechteckig angeordnet sind.  
+Pattern 1B basiert auf der periodischen Wiederholung von **2×2-Blöcken**, also jeweils vier gleich großen Fliesen (
+`l × l`), die rechteckig angeordnet sind.  
 Besonderheit: Jeder Block wird in der y-Achse weiter nach oben verschoben als der vorherige – in der x-Achse ebenso.
 
 Das Ergebnis ist ein „diagonales“ Layout, das an ein Treppenmuster erinnert.
@@ -72,7 +74,8 @@ shifted_block ::= tile_l tile_l tile_l tile_l
 tile_l        ::= 'Tile(l, l)'
 ```
 
-> Jeder `shifted_block` ist ein 2×2-Quadratblock mit Versatz. Die Zeilen selbst sind ebenfalls entlang der X-Achse verschoben.
+> Jeder `shifted_block` ist ein 2×2-Quadratblock mit Versatz. Die Zeilen selbst sind ebenfalls entlang der X-Achse
+> verschoben.
 
 ---
 

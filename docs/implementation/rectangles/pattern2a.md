@@ -1,6 +1,7 @@
-# Pattern 2A – Rechteckmuster mit Rotation
+# Pattern 2A – Rechtecke mit quadratischen Einlagen
 
-Dieses Kapitel beschreibt Pattern 2A, ein unregelmäßig versetztes Fliesenmuster mit **rechteckigen Fliesen** und **wechselnder Rotation**. Die Anordnung variiert zwischen vertikalen und horizontalen Startpositionen in jeder Spalte.
+Dieses Kapitel beschreibt Pattern 2A, ein unregelmäßig versetztes Fliesenmuster mit **rechteckigen Fliesen** und *
+*wechselnder Rotation**. Die Anordnung variiert zwischen vertikalen und horizontalen Startpositionen in jeder Spalte.
 
 ---
 
@@ -67,7 +68,8 @@ h_start         ::= tile_r(0) tile_r(90)
 tile_r(angle)   ::= 'Tile(w, h, angle)'
 ```
 
-> Die EBNF unterscheidet zwischen zwei Gruppentypen: startend mit vertikaler oder horizontaler Fliese. Die Rotation (0° oder 90°) ist entscheidend.
+> Die EBNF unterscheidet zwischen zwei Gruppentypen: startend mit vertikaler oder horizontaler Fliese. Die Rotation (0°
+> oder 90°) ist entscheidend.
 
 ---
 

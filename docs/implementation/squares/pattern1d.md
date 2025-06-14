@@ -1,6 +1,8 @@
 # Pattern 1D – Kreuzverband
 
-Dieses Kapitel beschreibt Pattern 1D, auch bekannt als **Kreuzverband**. Es kombiniert eine initiale Zeile und Spalte mit einem wiederkehrenden, komplexen 5×5-Musterblock im Innenbereich. Die Anordnung ergibt ein abwechslungsreiches, rasterartiges Fliesenbild mit rhythmischem Versatz.
+Dieses Kapitel beschreibt Pattern 1D, auch bekannt als **Kreuzverband**. Es kombiniert eine initiale Zeile und Spalte
+mit einem wiederkehrenden, komplexen 5×5-Musterblock im Innenbereich. Die Anordnung ergibt ein abwechslungsreiches,
+rasterartiges Fliesenbild mit rhythmischem Versatz.
 
 ---
 
@@ -71,7 +73,8 @@ tile_offset     ::= Tile(x + dx, y + dy)
 tile_l          ::= 'Tile(l, l)'
 ```
 
-> Die Blockstruktur basiert auf 21 festen Offsets, die im 5×5-Raster mit variierenden Verschiebungen positioniert werden.
+> Die Blockstruktur basiert auf 21 festen Offsets, die im 5×5-Raster mit variierenden Verschiebungen positioniert
+> werden.
 
 ---
 
