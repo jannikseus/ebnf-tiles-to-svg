@@ -12,7 +12,7 @@ void Pattern2D::apply(Floor &floor, const Config &config) {
     const double step = 4 * h;
 
     for (double y = 0; y < config.floor_height; y += step) {
-        // X-Schritt: größer als step, da horizontale Ausdehnung nicht 4h sondern bis ~3w
+        // X-Schritt: größer als step, da horizontale Ausdehnung nicht 4h, sondern bis ~3w
         for (double x = 0; x < config.floor_width - step + 4 * w; x += step) {
             // 1. Reihe
             floor.addTile({x, y, w, h, 0.0});

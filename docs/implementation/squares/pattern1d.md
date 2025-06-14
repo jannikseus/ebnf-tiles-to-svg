@@ -12,7 +12,7 @@ Pattern 1D ist ein periodisches Muster, bei dem:
 
 - Die **erste Zeile** und **erste Spalte** vollständig gefliest werden.
 - Danach wird ein **Blockmuster** aus 21 Einzelfliesen verwendet, das sich alle 5 Zeilen und 5 Spalten wiederholt.
-- Innerhalb eines Blocks erfolgt die Platzierung über ein definiertes Offsetschema relativ zum Blockursprung.
+- Innerhalb eines Blocks erfolgt die Platzierung über ein definiertes Offset-Schema relativ zum Blockursprung.
 
 Die Fliesen sind quadratisch und es gibt keine Rotation.
 

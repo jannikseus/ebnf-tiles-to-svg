@@ -13,7 +13,7 @@ Dieses Kapitel zeigt den praktischen Nutzen der Anwendung auf und skizziert mög
   Schnelles Umschalten zwischen verschiedenen Mustern durch Konfigurationswechsel (JSON).
 
 - **Datenexport für Weiterverarbeitung**  
-  - **CSV**-Daten z. B. für Auswertung in Excel oder Import in CAD-Tools
+  - **CSV**-Daten z.B. für Auswertung in Excel oder Import in CAD-Tools
   - **SVG** zur weiteren Bearbeitung in Grafikprogrammen (Inkscape, Illustrator)
 
 - **Lehr- und Demonstrationszwecke**  
@@ -27,12 +27,12 @@ Dieses Kapitel zeigt den praktischen Nutzen der Anwendung auf und skizziert mög
   zur interaktiven Auswahl von Mustern und Parametern.
 
 - **Live-Vorschau der SVG in Web-App**  
-  z. B. mit HTML/JavaScript gerendert im Browser.
+  z.B. mit HTML/JavaScript gerendert im Browser.
 
 - **Weitere Ausgabeformate**  
   - DXF (CAD-kompatibel)
   - PNG-Rendering
-  - 3D-Modell (z. B. als STL)
+  - 3D-Modell (z.B. als STL)
 
 - **Erweiterte Pattern-Logik**  
   - Unterstützung für individuelle Farbgebung pro Fliese
@@ -43,6 +43,6 @@ Dieses Kapitel zeigt den praktischen Nutzen der Anwendung auf und skizziert mög
   Visualisierung, welche Fliesen zugeschnitten werden müssen.
 
 - **Performance-Optimierung**  
-  z. B. parallele Generierung großer Flächen oder GPU-basiertes Rendering
+  z.B. parallele Generierung großer Flächen oder GPU-basiertes Rendering
 
 ---

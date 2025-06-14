@@ -21,7 +21,7 @@ Das Ergebnis ist eine diagonale Ausrichtung der Fliesenblöcke, die sich regelm�
 ## 🔁 Algorithmus (Pseudocode)
 
 
-??? "Pseucode anzeigen"
+??? "Pseudocode anzeigen"
 
     ```text
     for y in 0..floor_height step 4 × h:

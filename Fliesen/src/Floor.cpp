@@ -21,11 +21,11 @@ const std::vector<Tile> &Floor::tiles() const {
 void Floor::writeCsv(const std::string &filename) const {
     std::ofstream out(filename);
     out << "x,y,width,height,angle\n";
-    for (const auto &tile: tiles_) {
+    for (const auto &[x, y, width, height, angle]: tiles_) {
         out << std::fixed << std::setprecision(2)
-                << tile.x << "," << tile.y << ","
-                << tile.width << "," << tile.height << ","
-                << tile.angle << "\n";
+                << x << "," << y << ","
+                << width << "," << height << ","
+                << angle << "\n";
     }
 }
 
@@ -37,22 +37,22 @@ void Floor::writeSvg(const std::string &filename, const double angleOffset) cons
             << "viewBox=\"0 0 " << width_ << " " << height_ << "\">\n";
 
     int i = 0;
-    for (const auto &t: tiles_) {
-        const double cx = t.x + t.width / 2.0;
-        const double cy = t.y + t.height / 2.0;
+    for (const auto &[x, y, width, height, _]: tiles_) {
+        const double cx = x + width / 2.0;
+        const double cy = y + height / 2.0;
 
         std::vector<std::pair<double, double> > corners = {
-            {-t.width / 2, -t.height / 2},
-            {t.width / 2, -t.height / 2},
-            {t.width / 2, t.height / 2},
-            {-t.width / 2, t.height / 2},
+            {-width / 2, -height / 2},
+            {width / 2, -height / 2},
+            {width / 2, height / 2},
+            {-width / 2, height / 2},
         };
 
 
-        const double angle = (t.angle + angleOffset) * M_PI / 180.0;
+        const double angle = (_ + angleOffset) * M_PI / 180.0;
 
         // Farbe nach Orientierung
-        std::string fill = (std::fmod(t.angle + angleOffset, 180.0) == 0.0)
+        std::string fill = (std::fmod(_ + angleOffset, 180.0) == 0.0)
                                ? "lightblue"
                                : "tomato";
 

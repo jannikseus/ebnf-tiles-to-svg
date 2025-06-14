@@ -7,7 +7,7 @@ class Floor {
 public:
     Floor(double width, double height);
 
-    void addTile(const Tile& t);
+    void addTile(const Tile& tile);
 
     [[nodiscard]] const std::vector<Tile> &tiles() const;
 

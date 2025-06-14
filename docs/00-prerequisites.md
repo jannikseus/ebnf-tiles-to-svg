@@ -19,12 +19,12 @@ verwendeten Tools und Bibliotheken.
 
 ## 📚 Verwendete Bibliotheken
 
-| Zweck                        | Bibliothek                                                                                      |
-|------------------------------|-------------------------------------------------------------------------------------------------|
-| **Konfigurations-Import**    | [`nlohmann/json`](https://github.com/nlohmann/json) – zum Einlesen der JSON-Konfigurationsdatei |
-| **SVG-Ausgabe**              | Manuell über `std::ofstream`                                                                    |
-| **CSV-Ausgabe**              | Manuell über `std::ofstream`                                                                    |
-| **Mathematische Funktionen** | `<cmath>` (`std::round`, `std::floor`, etc.)                                                    |
+| Zweck                        | Bibliothek                                          |
+|------------------------------|-----------------------------------------------------|
+| **JSON-Konfiguration**       | [`nlohmann/json`](https://github.com/nlohmann/json) |
+| **SVG-Ausgabe**              | Manuell über `std::ofstream`                        |
+| **CSV-Ausgabe**              | Manuell über `std::ofstream`                        |
+| **Mathematische Funktionen** | `<cmath>` (`std::round`, `std::floor`, etc.)        |
 
 > ✅ Die einzige externe Abhängigkeit ist `nlohmann/json`, welche als Header-only-Bibliothek eingebunden ist. Alle
 > weiteren Funktionen sind eigenständig implementiert.
