@@ -3,8 +3,8 @@
   "floor_height": 550,
   "tile_width": 50,
   "tile_height": 50,
-  "pattern": "1b",
+  "pattern": "1d",
   "angle_offset": 0,
-  "output_csv": "out/fliesen_1b.csv",
-  "output_svg": "out/fliesen_1b.svg"
+  "output_csv": "out/fliesen_1d.csv",
+  "output_svg": "out/fliesen_1d.svg"
 }
