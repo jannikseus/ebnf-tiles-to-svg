@@ -5,7 +5,7 @@ Diese Seite dokumentiert ein C++-Projekt zur automatisierten Erzeugung und Visua
 
 ## 🎯 Zielsetzung
 
-Ziel des Projekts ist die Entwicklung eines Programms, das auf Basis definierter Musterkonfigurationen (Pattern)
+Ziel des Projekts ist die Entwicklung eines Programms, das auf Basis selbst definierter Musterkonfigurationen (Pattern)
 automatisch Fliesen auf einer Fläche anordnet. Das Ergebnis wird als **CSV-Datei** für Weiterverarbeitung und als *
 *SVG-Datei** zur Visualisierung ausgegeben.
 
@@ -25,14 +25,15 @@ Neben dem praktischen Nutzen dient das Projekt auch als Lernbeispiel für:
 
 Diese Dokumentation gliedert sich in folgende Themen:
 
-- **[Voraussetzungen](00-prerequisites.md):** Technische Umgebung, Tools, C++ Version
+- **[Voraussetzungen](prerequisites.md):** Technische Umgebung, Tools, C++ Version
 - **[Hintergrund](background/overview.md):** Hintergrundwissen zu Fliesenmustern und eingesetzten Algorithmen
-- **[Architektur](01-architecture.md):** Projektstruktur- und Modellierung, Workflow
+- **[Architektur](architecture.md):** Projektstruktur- und Modellierung, Workflow
 - **[Implementierung](implementation/overview.md):** Zentrale Klassen, Programmablauf, exemplarische Fliesenmuster,
   Codebeispiele
-- **[Ausgabeformate](02-output.md):** Erklärung der erzeugten CSV- und SVG-Dateien
-- **[Nutzen](03-use-cases.md):** Einsatzmöglichkeiten, Erweiterungsideen
-- **[Literatur](04-literature.md):** Fachliche und technische Quellen
+- **[Ausgabeformate](output.md):** Erklärung der erzeugten CSV- und SVG-Dateien
+- **[Nutzen](use-cases.md):** Einsatzmöglichkeiten, Erweiterungsideen
+- **[Literatur](literature.md):** Fachliche und technische Quellen
+- **[Glossar](glossary.md):** Wichtige Begriffe und Konzepte
 
 ---
 

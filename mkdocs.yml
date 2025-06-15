@@ -30,11 +30,11 @@ theme:
 
 nav:
   - Startseite: index.md
-  - Voraussetzungen: 00-prerequisites.md
+  - Voraussetzungen: prerequisites.md
   - Hintergrund:
       - Überblick: background/overview.md
       - Algorithmen & EBNF: background/algorithms.md
-  - Architektur: 01-architecture.md
+  - Architektur: architecture.md
   - Implementierung:
       - Übersicht: implementation/overview.md
       - Minimales Quadrat-Muster: implementation/minimal_example.md
@@ -50,10 +50,10 @@ nav:
           - 4. Schwalbenschwanz: implementation/rectangles/pattern2d.md
           - 5. Viertelverband (abgetreppt): implementation/rectangles/pattern2e.md
           - 6. Viertelverband: implementation/rectangles/pattern2f.md
-  - Ausgabeformate: 02-output.md
-  - Nutzen & Ausblick: 03-use-cases.md
-  - Literatur: 04-literature.md
-  - Glossar: 05-glossary.md
+  - Ausgabeformate: output.md
+  - Nutzen & Ausblick: use-cases.md
+  - Literatur: literature.md
+  - Glossar: glossary.md
 
 markdown_extensions:
   - toc:

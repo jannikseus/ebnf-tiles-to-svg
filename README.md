@@ -33,10 +33,9 @@ jannik-seus/
     ├── include/             # Header-Dateien
     ├── src/                 # Implementierung
     ├── examples/            # JSON-Konfigurationen für alle Verbandstypen
-    ├── out/                 # CSV- und SVG-Ausgaben
     ├── docs/                # Grammatiken, Blog, Beispielausgabe etc.
     ├── CMakeLists.txt       # Build-Konfiguration
-└── docs/                    # Dokumentation (Markdown)
+└── docs/                    # Dokumentation (Markdown), deploybar als GitLab Pages mit Mkdocs
 ├── .clang-tidy          # Clang-Tidy Konfiguration
 ├── .gitignore            # Git Ignore-Datei
 └── README.md            # Diese Datei
@@ -84,25 +83,25 @@ Beispiel: `examples/config_b_blockparkett.json`
 
 ## 🧩 Unterstützte Pattern / Fliesenverbände
 
-| Pattern | Beschreibung                      | Typ      |
-|---------|-----------------------------------|----------|
-| `1a`    | Flechtenmuster                    | Quadrat  |
-| `1b`    | verschobene Viererblöcke          | Quadrat  |
-| `1c`    | Rosenspitz                        | Quadrat  |
-| `1d`    | verschobene Quadrate              | Quadrat  |
-| `2a`    | Quadratische Einlagen             | Rechteck |
-| `2b`    | Blockparkett (Klinkerschachbrett) | Rechteck |
-| `2c`    | Dreierblockverband                | Rechteck |
-| `2d`    | Schwalbenschwanz                  | Rechteck |
-| `2e`    | Viertelverband, abgetreppt        | Rechteck |
-| `2f`    | Viertelverband                    | Rechteck |
+| Pattern | Beschreibung               | Typ      |
+|---------|----------------------------|----------|
+| `1a`    | Flechtenmuster             | Quadrat  |
+| `1b`    | verschobene Viererblöcke   | Quadrat  |
+| `1c`    | Rosenspitz                 | Quadrat  |
+| `1d`    | verschobene Quadrate       | Quadrat  |
+| `2a`    | Quadratische Einlagen      | Rechteck |
+| `2b`    | Blockparkett               | Rechteck |
+| `2c`    | Dreierblockverband         | Rechteck |
+| `2d`    | Schwalbenschwanz           | Rechteck |
+| `2e`    | Viertelverband, abgetreppt | Rechteck |
+| `2f`    | Viertelverband             | Rechteck |
 
 ---
 
 ## 📤 Ausgabeformate
 
 - **CSV:** Spalten `x,y,width,height,angle` (Fliesenmittelpunkt und Rotation)
-- **SVG:** `<polygon>`-Elemente mit Rotation, farbig nach Ausrichtung
+- **SVG:** `<polygon>`-Elemente mit Rotation, nummeriert und farbig nach Ausrichtung
 
 ---
 
@@ -115,11 +114,9 @@ Beispiel: `examples/config_b_blockparkett.json`
 
 ---
 
-## 📸 Vorschau
+## 📸 Weitere Dokumentation
 
-Beispielhafte Ausgabe für Typ `2B` Blockparkett:
-
-![](Fliesen/docs/blockverband.svg)
+Fortführende Dokumentation ist dem [docs/-Verzeichnis](docs) und/oder [GitLab Pages](https://jannik-seus-d6c8b8.pages.gitlab.rlp.net/) dieses Projektes zu entnehmen. 
 ---
 
 Für Feedback, Erweiterungen oder Dokumentationshilfe – einfach melden!

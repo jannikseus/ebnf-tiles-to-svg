@@ -15,7 +15,7 @@ verwendeten Tools und Bibliotheken.
 | **Betriebssystem**     | Windows 11                                            |
 
 > 💡 Die Nutzung von C++17 ermöglicht moderne Sprachfeatures wie strukturierte Bindungen, `if constexpr`, `std::optional`
-> etc., was die Lesbarkeit und Wartbarkeit des Codes verbessert.
+> etc., was die Lesbarkeit und Wartbarkeit des Codes verbessern kann.
 
 ## 📚 Verwendete Bibliotheken
 

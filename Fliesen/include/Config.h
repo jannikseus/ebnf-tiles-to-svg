@@ -17,7 +17,7 @@ struct Config {
     std::string output_csv;
     std::string output_svg;
 
-    static PatternType to_pattern_type(const std::string &s) {
+    static PatternType toPatternType(const std::string &s) {
         if (s == "1a") return PatternType::PATTERN_1A;
         if (s == "1b") return PatternType::PATTERN_1B;
         if (s == "1c") return PatternType::PATTERN_1C;
