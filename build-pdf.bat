@@ -7,7 +7,7 @@ set OUTPUT=dokumentation.pdf
 REM PDF erzeugen aus allen relevanten Markdown-Dateien (geordnet)
 pandoc -s ^
   docs/index.md ^
-  docs/00-prerequisites.md ^
+  docs/prerequisites.md ^
   docs/background/overview.md ^
   docs/background/algorithms.md ^
   docs/implementation/overview.md ^
@@ -21,11 +21,11 @@ pandoc -s ^
   docs/implementation/rectangles/pattern2d.md ^
   docs/implementation/rectangles/pattern2e.md ^
   docs/implementation/rectangles/pattern2f.md ^
-  docs/02-output.md ^
-  docs/03-use-cases.md ^
-  docs/01-architecture.md ^
-  docs/04-literature.md ^
-  docs/05-glossary.md ^
+  docs/output.md ^
+  docs/use-cases.md ^
+  docs/architecture.md ^
+  docs/literature.md ^
+  docs/glossary.md ^
   -o %OUTPUT% --resource-path=docs --toc --pdf-engine=xelatex -V geometry:margin=2.5cm
 
 echo.

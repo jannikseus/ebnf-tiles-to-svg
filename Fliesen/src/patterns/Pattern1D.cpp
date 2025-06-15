@@ -52,18 +52,59 @@ void Pattern1D::apply(Floor &floor, const Config &config) {
     const int rows = static_cast<int>(config.floor_height / tile_length);
     const int cols = static_cast<int>(config.floor_width / tile_length);
     const double offset = 0.5 * tile_length;
+    const double half_tile_length = tile_length / 2.0;
 
-    // === 1. Erste Reihe (y == 0) ===
+    // === 1. Erste Reihe (y == 0) ===;
     for (int col = 0; col * tile_length < config.floor_width; ++col) {
         const double x = col * tile_length;
         floor.addTile({x, 0.0, tile_length, tile_length, 0.0});
+        // kleine Tiles (Randfälle)
+        if (col != 0) {
+            switch (col % 5) {
+                case 0:
+                    floor.addTile({x, tile_length, half_tile_length, half_tile_length, 0.0});
+                    break;
+                case 1:
+                    floor.addTile({x + half_tile_length, 1.5 * tile_length, half_tile_length, half_tile_length, 0.0});
+                    break;
+                case 2:
+                    floor.addTile({x + half_tile_length, tile_length, half_tile_length, half_tile_length, 0.0});
+                    break;
+                case 3:
+                case 4:
+                default:
+                    break;
+            }
+        }
     }
 
     // === 2. Erste Spalte (x == 0), ab row = 1 ===
     for (int row = 1; row * tile_length < config.floor_height; ++row) {
         const double y = row * tile_length;
         floor.addTile({0.0, y, tile_length, tile_length, 0.0});
+
+        if (row != 1) {
+            switch (row % 5) {
+                case 0:
+                    floor.addTile({tile_length, y + half_tile_length, half_tile_length, half_tile_length, 0.0});
+                    break;
+                case 1:
+                    floor.addTile({1.5 * tile_length, y + half_tile_length, half_tile_length, half_tile_length, 0.0});
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    floor.addTile({tile_length, y, half_tile_length, half_tile_length, 0.0});
+                    break;
+                case 4:
+                    floor.addTile({1.5 * tile_length, y, half_tile_length, half_tile_length, 0.0});
+                    break;
+                default:
+                    break;
+            }
+        }
     }
+
 
     // === 3. Innenbereich in 5x5-Musterblöcken ===
     const std::vector<std::pair<double, double> > patternOffsets = getPatternOffsets(tile_length, offset);
@@ -81,7 +122,6 @@ void Pattern1D::apply(Floor &floor, const Config &config) {
                 double w = tile_length;
                 double h = tile_length;
 
-                double half_tile_length = tile_length / 2.0;
                 if (x < tile_length && x >= 0) {
                     w = half_tile_length;
                     x = tile_length;
@@ -95,6 +135,13 @@ void Pattern1D::apply(Floor &floor, const Config &config) {
                 if (x + w <= config.floor_width && y + h <= config.floor_height &&
                     x >= 0 && y >= 0) {
                     floor.addTile({x, y, w, h, 0.0});
+
+                    if (w == tile_length && h == tile_length) {
+                        const double smallX = x + tile_length; // + half_tile_length;
+                        const double smallY = y + half_tile_length; // - half_tile_length;
+
+                        floor.addTile({smallX, smallY, half_tile_length, half_tile_length, 0.0});
+                    }
                 }
 
                 // Fall 2: rechts überstehend, aber x < Breite → zuschneiden
