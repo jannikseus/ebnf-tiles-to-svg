@@ -32,13 +32,12 @@ jannik-seus/
 └── Fliesen/
     ├── include/             # Header-Dateien
     ├── src/                 # Implementierung
-    ├── examples/            # JSON-Konfigurationen für alle Verbandstypen
-    ├── docs/                # Grammatiken, Blog, Beispielausgabe etc.
+    ├── examples/            # Beispielhafte JSON-Konfigurationen aller Verbandstypen
     ├── CMakeLists.txt       # Build-Konfiguration
-└── docs/                    # Dokumentation (Markdown), deploybar als GitLab Pages mit Mkdocs
+└── docs/                    # Dokumentation (Markdown), deploybed als GitLab Page mit Mkdocs
 ├── .clang-tidy          # Clang-Tidy Konfiguration
-├── .gitignore            # Git Ignore-Datei
-└── README.md            # Diese Datei
+├── .gitignore
+└── README.md
 ```
 
 ---

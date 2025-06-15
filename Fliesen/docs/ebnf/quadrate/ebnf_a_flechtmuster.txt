@@ -1,8 +1,0 @@
-<pattern>       ::= (<superblock>)+
-
-<superblock>    ::= Q Q Q
-                    Q - Q
-                    - Q -
-
-Q ::= quadratische Fliese
-- ::= Lücke (nicht belegt)

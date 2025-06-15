@@ -1,7 +1,0 @@
-<pattern>        ::= (<rowV> <rowH>)+ [<rowV>]
-
-<rowV>           ::= (V V)+ [V]
-<rowH>           ::= (H H)+ [H]
-
-V                ::= „vertical tile“    // Breite = h, Höhe = w, Winkel = 90°
-H                ::= „horizontal tile“  // Breite = w, Höhe = h, Winkel =   0°

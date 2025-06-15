@@ -33,35 +33,9 @@ eingebettet sind. Das Raster wiederholt sich in X- und Y-Richtung alle `3 × l`.
 
 ## 💡 C++-Implementierung (Ausschnitt)
 
-
 ??? "C++-Auszug anzeigen"
 
-    ```cpp
-    while (y <= config.floor_height) {
-        double x = 0;
-        while (x <= config.floor_width) {
-            // Große Fliesen
-            floor.addTile({x - 0.5 * l, y - 0.5 * l, l, l, 0.0});
-            floor.addTile({x + l, y * l, l, l, 0.0});
-            floor.addTile({x, y + 0.5 * l, l, l, 0.0});
-            floor.addTile({x - 0.5 * l, y + 1.5 * l, l, l, 0.0});
-            floor.addTile({x + l, y + l, l, l, 0.0});
-            floor.addTile({x + 2 * l, y + 0.5 * l, l, l, 0.0});
-            floor.addTile({x + 0.5 * l, y + 2 * l, l, l, 0.0});
-            floor.addTile({x + 1.5 * l, y + 2 * l, l, l, 0.0});
-            floor.addTile({x + l, y + 3 * l, l, l, 0.0});
-    
-            // Kleine Fliesen
-            floor.addTile({x + 0.5 * l, y, 0.5 * l, 0.5 * l, 0.0});
-            floor.addTile({x + 2 * l, y, 0.5 * l, 0.5 * l, 0.0});
-            floor.addTile({x + 0.5 * l, y + 1.5 * l, 0.5 * l, 0.5 * l, 0.0});
-            floor.addTile({x + 2 * l, y + 1.5 * l, 0.5 * l, 0.5 * l, 0.0});
-    
-            x += 3 * l;
-        }
-        y += 3 * l;
-    }
-    ```
+    \include::../../../Fliesen/src/patterns/Pattern1A.cpp[]
 
 ---
 

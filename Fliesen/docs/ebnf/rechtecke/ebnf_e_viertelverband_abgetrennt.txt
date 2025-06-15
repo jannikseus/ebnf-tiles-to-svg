@@ -1,7 +1,0 @@
-<pattern>       ::= (<zeile>)+
-
-<zeile>         ::= <offset> (<H>)+
-
-<offset>        ::= 0 | w/4 | w/2 | 3w/4    // alle 4 Zeilen rotiert
-
-H               ::= horizontal tile
