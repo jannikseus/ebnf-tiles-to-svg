@@ -22,36 +22,27 @@ Wechselmuster ergibt.
 ??? "Pseudocode anzeigen"
 
     ```text
-    for y in 0..floor_height step 2 × h:
-        for x in 0..floor_width step w:
-            if vertikal:
-                platziere 2 vertikale Fliesen (rotated 90°)
-            else:
-                platziere 2 horizontale Fliesen
-            vertikal = !vertikal
-        vertikal = !vertikal // auch zwischen den Zeilen wechseln
-    ```
-
----
-
-## 💡 C++-Implementierung (Auszug)
-
-??? "C++-Auszug anzeigen"
-    ```text
-    for (double y = 0; y < config.floor_height; y += step_y) {
-        for (double x = 0; x < config.floor_width; x += step_x) {
-            if (verticalTile) {
-                floor.addTile({x - x_offset, y + h / 2, w, h, 90.0});
-                floor.addTile({x - x_offset + h, y + h / 2, w, h, 90.0});
-                verticalTile = false;
-            } else {
-                floor.addTile({x, y, w, h, 0.0});
-                floor.addTile({x, y + h, w, h, 0.0});
-                verticalTile = true;
-            }
-        }
-        verticalTile = !verticalTile;
-    }
+    Gegeben: Rechteckige Fliesen mit Breite w und Höhe h
+    
+    Setze:
+        x_offset = w / 4
+        step_x = w
+        step_y = 2 * h
+        verticalTile = true
+        
+    Für y von 0 bis Bodenhöhe in Schritten von step_y:
+        Für x von 0 bis Bodenbreite in Schritten von step_x:
+            Wenn verticalTile:
+                Platziere zwei vertikale Fliesen (w x h, 90° rotiert) bei:
+                    (x - x_offset, y + h/2)
+                    (x - x_offset + h, y + h/2)
+                verticalTile = false
+            Sonst:
+                Platziere zwei horizontale Fliesen (w x h) bei:
+                    (x, y)
+                    (x, y + h)
+                verticalTile = true
+        Am Ende jeder Zeile: verticalTile umkehren
     ```
 
 ---
@@ -59,16 +50,19 @@ Wechselmuster ergibt.
 ## 📐 EBNF für Pattern 2B
 
 ```ebnf
-pattern2B     ::= row { row }
-row           ::= alternating_pairs
-alternating_pairs ::= tile_pair { tile_pair }
-tile_pair     ::= vert_block | hori_block
-vert_block    ::= tile_r(90) tile_r(90)
-hori_block    ::= tile_r(0) tile_r(0)
-tile_r(angle) ::= 'Tile(w, h, angle)'
+pattern2B       = { zeile } ;
+zeile           = { fliesenpaar }, NEWLINE ;
+fliesenpaar     = vertical_pair | horizontal_pair ;
+
+vertical_pair   = tile(90, x1, y), tile(90, x2, y) ;
+horizontal_pair = tile(0, x, y), tile(0, x, y+h) ;
+
+tile(angle, x, y) = "tile(w, h, x, y, angle)" ;
 ```
 
-> Die EBNF zeigt das wiederholte Wechselschema, bei dem sich vertikale und horizontale Blöcke abwechseln.
+> Die Fliesen werden paarweise platziert:
+> In einer Zeile alternieren vertikale und horizontale Paare,
+> und die Startausrichtung kippt von Zeile zu Zeile.
 
 ---
 

@@ -1,6 +1,7 @@
 # Pattern 2A – Rechtecke mit quadratischen Einlagen
 
-Dieses Kapitel beschreibt Pattern 2A, ein unregelmäßig versetztes Fliesenmuster mit **rechteckigen Fliesen** und **wechselnder Rotation**. Die Anordnung variiert zwischen vertikalen und horizontalen Startpositionen in jeder Spalte.
+Dieses Kapitel beschreibt Pattern 2A, ein unregelmäßig versetztes Fliesenmuster mit **rechteckigen Fliesen** und *
+*wechselnder Rotation**. Die Anordnung variiert zwischen vertikalen und horizontalen Startpositionen in jeder Spalte.
 
 ---
 
@@ -21,41 +22,29 @@ Die Spalten sind versetzt und folgen einem periodischen Raster, bei dem sich all
 ??? "Pseudocode anzeigen"
 
     ```text
-    for x from 0 to floor_width step 0.75 × w:
-        for y from 0 to floor_height step 3 × h:
-            if vertikal_start:
-                platziere vertikale Fliese (rotated 90°)
-                platziere horizontale(n) Fliese(n)
-            else:
-                platziere horizontale Fliese
-                platziere vertikale Fliese
-        vertikal_start = !vertikal_start
-    ```
-
----
-
-## 💡 C++-Implementierung (Auszug)
-
-??? "C++-Auszug anzeigen"
-
-    ```cpp
-    for (double x = 0; x < config.floor_width; x += col_step) {
-        for (double y = 0; y < config.floor_height; y += row_step) {
-            if (isVerticalStart) {
-                floor.addTile({x - w / 4.0, y + h / 2.0, w, h, 90.0});
-                if (x + 1.5 * w > config.floor_width) {
-                    floor.addTile({x + w / 2.0, y, w / 2, h, 0.0});
-                } else {
-                    floor.addTile({x + w / 2.0, y, w, h, 0.0});
-                }
-                floor.addTile({x + w / 2.0, y + h, w / 2.0, h, 0.0});
-            } else {
-                floor.addTile({x - 0.75 * w, y + 2.0 * h, w, h, 0.0});
-                floor.addTile({x, y + 1.5 * h, w, h, 90.0});
-            }
-        }
-        isVerticalStart = !isVerticalStart;
-    }
+    Gegeben: Rechteckige Fliesen mit Breite w und Höhe h
+    
+    Setze col_step = 0.75 × w
+    Setze row_step = 3.0 × h
+    Setze isVerticalStart = true
+    
+    Für x von 0 bis floor_width in Schritten von col_step:
+        Für y von 0 bis floor_height in Schritten von row_step:
+                Wenn isVerticalStart:
+                    Platziere vertikale Fliese (w x h, 90° rotiert) bei:
+                        (x - w/4, y + h/2)
+                    Falls zu nah am rechten Rand:
+                        Platziere horizontale Fliese (w/2 x h) bei (x + w/2, y)
+                Sonst:
+                    Platziere horizontale Fliese (w x h) bei (x + w/2, y)
+                Platziere zusätzliche horizontale Fliese (w/2 x h) bei:
+                    (x + w/2, y + h)
+            Sonst:
+                Platziere horizontale Fliese (w x h) bei:
+                    (x - 0.75 × w, y + 2h)
+                Platziere vertikale Fliese (w x h, 90° rotiert) bei:
+                    (x, y + 1.5h)
+        Wechsle Startmuster (isVerticalStart = !isVerticalStart)
     ```
 
 ---
@@ -71,9 +60,9 @@ h_start         ::= tile_r(0) tile_r(90)
 tile_r(angle)   ::= 'Tile(w, h, angle)'
 ```
 
-> Die EBNF unterscheidet zwischen zwei Gruppentypen: startend mit vertikaler oder horizontaler Fliese. Die Rotation (0°
-> oder 90°) ist entscheidend.
-
+> Diese EBNF beschreibt die zwei typischen Gruppen (Vertikalstart vs. Horizontalstart) und die Rotationslage der
+> Fliesen.
+> Positionierungen sind vereinfacht – du kannst sie durch konkrete x/y-Werte ergänzen, wenn du möchtest.
 ---
 
 ## 🔄 Periodizität und Struktur

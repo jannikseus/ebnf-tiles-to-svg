@@ -18,46 +18,28 @@ ist.
 
 ## 🔁 Algorithmus (Pseudocode)
 
-
 ??? "Pseudocode anzeigen"
 
     ```text
-    shift = false
-    for y in 0..floor_height step h:
-        offset_x = shift ? 0.75 × w : w
+    Gegeben: Rechteckige Fliesen mit Breite w und Höhe h
     
-        wenn offset_x > 0:
-            platziere Teilfliese bei (0, y)
-    
-        for x in offset_x bis floor_width step w:
-            platziere Fliese mit Breite = min(w, floor_width - x)
-    
-        shift = !shift
-    ```
+    Initialisiere:
+      y = 0
+      shift = false
+      shift_offset = 0.75 × w
+      
+    Solange y < floor_height:
+      offset_x = (shift) ? shift_offset : w
 
----
+    Wenn offset_x > 0:
+        Platziere Teilfliese bei (0, y) mit Breite offset_x
 
-## 💡 C++-Implementierung (Auszug)
+    Für x von offset_x bis floor_width in Schritten von w:
+        Berechne width = min(w, floor_width - x)
+        Platziere Fliese bei (x, y) mit Breite width
 
-
-??? "C++-Auszug anzeigen"
-
-    ```cpp
-    while (y < config.floor_height) {
-        const double offset_x = shift ? shift_offset : w;
-    
-        if (offset_x > 1e-6) {
-            floor.addTile({0.0, y, offset_x, h, 0.0});
-        }
-    
-        for (double x = offset_x; x < config.floor_width; x += w) {
-            const double width = std::min(w, config.floor_width - x);
-            floor.addTile({x, y, width, h, 0.0});
-        }
-    
-        shift = !shift;
-        y += h;
-    }
+    shift = !shift
+    y += h
     ```
 
 ---
@@ -65,16 +47,18 @@ ist.
 ## 📐 EBNF für Pattern 2F
 
 ```ebnf
-pattern2F       ::= row { row }
-row             ::= shifted_row | unshifted_row
-shifted_row     ::= partial_tile { tile }
-unshifted_row   ::= tile { tile }
-tile            ::= Tile(w, h, 0)
-partial_tile    ::= Tile(f × w, h, 0) // f < 1.0
+pattern2F       = { zeile } ;
+zeile           = start_tile , { vollfliese } , NEWLINE ;
+
+start_tile      = tile(0.0, y, offset_x, h, 0.0) ;
+vollfliese      = tile(x, y, w_i, h, 0.0) ;  // w_i = w oder gekürzt
+
+offset_x        = w | 0.75w ;                // Wechselt jede Zeile
+tile(x, y, w, h, angle) = "tile(w, h, x, y, 0.0)" ;
 ```
 
-> Jede zweite Zeile beginnt mit einer Teilfliese zur Kompensation des horizontalen Versatzes. Danach folgt reguläre
-> Fliesenverlegung.
+> Jede Zeile beginnt abwechselnd mit einem Versatz von w bzw. 0.75w.
+> Das erzeugt ein leicht zickzackförmiges Muster mit Teilfliese am linken Rand.
 
 ---
 

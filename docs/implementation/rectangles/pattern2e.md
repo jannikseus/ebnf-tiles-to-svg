@@ -18,46 +18,27 @@ Falls durch den Versatz am Anfang der Zeile eine Lücke entsteht, wird diese mit
 
 ## 🔁 Algorithmus (Pseudocode)
 
-
 ??? "Pseudocode anzeigen"
 
     ```text
-    offset_factor = 0.0
-    for y in 0..floor_height step h:
-        offset_x = offset_factor × w
+    Gegeben: Rechteckige Fliesen mit Breite w und Höhe h
     
-        wenn offset_x > 0:
-            platziere Teilfliese bei (0, y)
+    Initialisiere:
+        y = 0
+        offset_factor = 0.0
     
-        for x in offset_x bis floor_width step w:
-            platziere Fliese mit Breite = min(w, floor_width - x)
+    Solange y < floor_height:
+        Berechne offset_x = offset_factor × w
+    
+        Wenn offset_x > 0:
+            Platziere Teilfliese (offset_x × h) ganz links bei (0, y)
+    
+        Für x von offset_x bis floor_width in Schritten von w:
+            Berechne tile_w = min(w, floor_width - x)
+            Platziere Fliese mit Breite tile_w bei (x, y)
     
         offset_factor = (offset_factor + 0.25) mod 1.0
-    ```
-
----
-
-## 💡 C++-Implementierung (Auszug)
-
-
-??? "C++-Auszug anzeigen"
-
-    ```cpp
-    while (y < config.floor_height) {
-        const double offset_x = offset_factor * w;
-    
-        if (offset_x > 1e-6) {
-            floor.addTile({0.0, y, offset_x, h, 0.0});
-        }
-    
-        for (double x = offset_x; x < config.floor_width; x += w) {
-            const double tile_w = std::min(w, config.floor_width - x);
-            floor.addTile({x, y, tile_w, h, 0.0});
-        }
-    
-        offset_factor = std::fmod(offset_factor + 0.25, 1.0);
-        y += h;
-    }
+        y += h
     ```
 
 ---
@@ -65,15 +46,20 @@ Falls durch den Versatz am Anfang der Zeile eine Lücke entsteht, wird diese mit
 ## 📐 EBNF für Pattern 2E
 
 ```ebnf
-pattern2E       ::= row { row }
-row             ::= start_tile { tile }
-start_tile      ::= partial_tile | tile
-tile            ::= Tile(w, h, 0)
-partial_tile    ::= Tile(w × f, h, 0)  // mit f < 1.0
+pattern2E       = { zeile } ;
+zeile           = optional_teilstück , { vollfliese } , NEWLINE ;
+
+optional_teilstück = [ tile(0.0, y, offset_x, h, 0.0) ] ;
+vollfliese      = tile(x, y, w_i, h, 0.0) ;  // w_i = w oder gekürzt am Rand
+
+tile(x, y, w, h, angle) = "tile(w, h, x, y, 0.0)" ;
+
+offset_x        = offset_factor × w ;
+offset_factor   = 0.0 | 0.25 | 0.5 | 0.75 (zyklisch)
 ```
 
-> Jede Zeile startet entweder mit einer Teilfliese oder einer normalen Fliese – abhängig vom Versatz. Das Muster
-> wiederholt sich alle vier Zeilen.
+> Die Besonderheit liegt im zyklischen horizontalen Versatz der Startposition jeder Zeile – nach vier Zeilen beginnt der
+> Zyklus von vorn.
 
 ---
 

@@ -21,44 +21,29 @@ Die Zeilen sind dadurch symmetrisch verschränkt – ein versetztes, blockartige
 
 ## 🔁 Algorithmus (Pseudocode)
 
-
 ??? "Pseudocode anzeigen"
 
     ```text
-    evenRow = true
-    for y in 0..floor_height step 2 × h:
-        for x in 0..floor_width step 1.5 × w:
-            if evenRow:
-                platziere 2 horizontale Fliesen (übereinander)
-                platziere 1 vertikale Fliese rechts (rotiert 90°)
-            else:
-                platziere 1 vertikale Fliese links (rotiert 90°)
-                platziere 2 horizontale Fliesen rechts
-        evenRow = !evenRow
-    ```
+    Gegeben: Rechteckige Fliesen mit Breite w und Höhe h
 
----
-
-## 💡 C++-Implementierung (Auszug)
-
-
-??? "C++-Auszug anzeigen"
-
-    ```cpp
-    for (double y = 0; y < config.floor_height; y += step_y) {
-        for (double x = 0; x < config.floor_width; x += step_x) {
-            if (evenRow) {
-                floor.addTile({x, y, w, h, 0.0});
-                floor.addTile({x, y + h, w, h, 0.0});
-                floor.addTile({x + 0.75 * w, y + 0.5 * h, w, h, 90.0});
-            } else {
-                floor.addTile({x - 0.25 * w, y + 0.5 * h, w, h, 90.0});
-                floor.addTile({x + 0.5 * w, y, w, h, 0.0});
-                floor.addTile({x + 0.5 * w, y + h, w, h, 0.0});
-            }
-        }
-        evenRow = !evenRow;
-    }
+    Setze:
+        step_x = 1.5 * w
+        step_y = 2.0 * h
+        evenRow = true
+    
+    Für y von 0 bis Bodenhöhe in Schritten von step_y:
+        Für x von 0 bis Bodenbreite in Schritten von step_x:
+            Wenn evenRow:
+                // Zwei horizontale Fliesen übereinander
+                Platziere bei (x, y) und (x, y + h)
+                // Vertikale Fliese überlappt rechts
+                Platziere bei (x + 0.75 * w, y + 0.5 * h), 90°
+            Sonst:
+                // Vertikale Fliese leicht links versetzt
+                Platziere bei (x - 0.25 * w, y + 0.5 * h), 90°
+                // Zwei horizontale Fliesen rechts davon
+                Platziere bei (x + 0.5 * w, y) und (x + 0.5 * w, y + h)
+        Wechsel evenRow (true/false)
     ```
 
 ---
@@ -66,18 +51,22 @@ Die Zeilen sind dadurch symmetrisch verschränkt – ein versetztes, blockartige
 ## 📐 EBNF für Pattern 2C
 
 ```ebnf
-pattern2C     ::= row { row }
-row           ::= even | odd
-even          ::= hori_pair vert
-odd           ::= vert hori_pair
-hori_pair     ::= tile_r(0) tile_r(0)
-vert          ::= tile_r(90)
-tile_r(angle) ::= 'Tile(w, h, angle)'
+pattern2C        = { reihe } ;
+reihe            = "even" , even_block | "odd" , odd_block ;
+
+even_block       = horz_tile , horz_tile , vert_tile_right ;
+odd_block        = vert_tile_left , horz_tile , horz_tile ;
+
+horz_tile        = "tile(w, h, x, y, 0.0)" ;
+vert_tile_right  = "tile(w, h, x + 0.75w, y + 0.5h, 90.0)" ;
+vert_tile_left   = "tile(w, h, x - 0.25w, y + 0.5h, 90.0)" ;
+
 ```
 
-> Die EBNF zeigt das zweizeilige Wechselschema: Zeilen wechseln zwischen `horizontal+vertikal` und
-`vertikal+horizontal`.
+> Die Struktur alterniert zeilenweise:
 
+> - Gerade Zeilen starten mit horizontalen Fliesen, vertikal ergänzt rechts.
+> - Ungerade Zeilen starten mit vertikaler Fliese, dann horizontale rechts
 ---
 
 ## 🔄 Periodizität und Struktur

@@ -20,42 +20,32 @@ Das Ergebnis ist eine diagonale Ausrichtung der Fliesenblöcke, die sich regelm�
 
 ## 🔁 Algorithmus (Pseudocode)
 
-
 ??? "Pseudocode anzeigen"
 
     ```text
-    for y in 0..floor_height step 4 × h:
-        for x in 0..floor_width step (angepasster Wert abhängig von w):
-            // Fliesen der Zeilen 1–4 platzieren mit jeweiligem Offset
-    ```
-
----
-
-## 💡 C++-Implementierung (Auszug)
-
-
-??? "C++-Auszug anzeigen"
-
-    ```cpp
-    for (double y = 0; y < config.floor_height; y += step) {
-        for (double x = 0; x < config.floor_width - step + 4 * w; x += step) {
-            // 1. Reihe
-            floor.addTile({x, y, w, h, 0.0});
-            floor.addTile({x + 0.75 * w, y - 0.5 * h, w, h, 90.0});
+    Gegeben: Rechteckige Fliesen mit Breite w und Höhe h
     
-            // 2. Reihe
-            floor.addTile({x + 0.5 * w, y + h, w, h, 0.0});
-            floor.addTile({x + 1.25 * w, y + 0.5 * h, w, h, 90.0});
+    Setze:
+        step = 4 × h
     
-            // 3. Reihe
-            floor.addTile({x - 0.25 * w, y + 1.5 * h, w, h, 90.0});
-            floor.addTile({x + w, y + 2 * h, w, h, 0.0});
+    Für y von 0 bis Bodenhöhe in Schritten von step:
+        Für x von 0 bis floor_width - step + 4 × w in Schritten von step:
+            // 1. Zeile
+            Platziere horizontale Fliese bei (x, y)
+            Platziere vertikale Fliese bei (x + 0.75w, y - 0.5h), 90°
     
-            // 4. Reihe
-            floor.addTile({x - 0.5 * w, y + 3 * h, w, h, 0.0});
-            floor.addTile({x + 0.25 * w, y + 2.5 * h, w, h, 90.0});
-        }
-    }
+            // 2. Zeile
+            Platziere horizontale Fliese bei (x + 0.5w, y + h)
+            Platziere vertikale Fliese bei (x + 1.25w, y + 0.5h), 90°
+    
+            // 3. Zeile
+            Platziere vertikale Fliese bei (x - 0.25w, y + 1.5h), 90°
+            Platziere horizontale Fliese bei (x + w, y + 2h)
+    
+            // 4. Zeile
+            Platziere horizontale Fliese bei (x - 0.5w, y + 3h)
+            Platziere vertikale Fliese bei (x + 0.25w, y + 2.5h), 90°
+
     ```
 
 ---
@@ -63,17 +53,20 @@ Das Ergebnis ist eine diagonale Ausrichtung der Fliesenblöcke, die sich regelm�
 ## 📐 EBNF für Pattern 2D
 
 ```ebnf
-pattern2D     ::= block { block }
-block         ::= row1 row2 row3 row4
-row1          ::= tile_r(0) tile_r(90)
-row2          ::= tile_r(0) tile_r(90)
-row3          ::= tile_r(90) tile_r(0)
-row4          ::= tile_r(0) tile_r(90)
-tile_r(angle) ::= 'Tile(w, h, angle)'
+pattern2D       = { block } ;
+block           = row1 , row2 , row3 , row4 ;
+
+row1            = tile(0.0, x, y), tile(90.0, x + 0.75w, y - 0.5h) ;
+row2            = tile(0.0, x + 0.5w, y + h), tile(90.0, x + 1.25w, y + 0.5h) ;
+row3            = tile(90.0, x - 0.25w, y + 1.5h), tile(0.0, x + w, y + 2h) ;
+row4            = tile(0.0, x - 0.5w, y + 3h), tile(90.0, x + 0.25w, y + 2.5h) ;
+
+tile(angle, x, y) = "tile(w, h, x, y, angle)" ;
 ```
 
-> Ein Block besteht aus vier Zeilen, die Fliesen in wechselnder Ausrichtung enthalten. Die Struktur wiederholt sich
-> rasterartig.
+> Die Struktur ist periodisch in 4 Zeilen organisiert, wobei sich horizontale und vertikale Fliesen in einer
+> Wellenbewegung abwechseln.
+> Die Positionen sind fein versetzt, was dem Muster einen fließenden, rhythmischen Charakter verleiht.
 
 ---
 
