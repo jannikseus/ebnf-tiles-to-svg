@@ -19,35 +19,34 @@ eingebettet sind. Das Raster wiederholt sich in X- und Y-Richtung alle `3 × l`.
 
 ## 🔁 Algorithmus (Pseudocode)
 
-
 ??? "Pseudocode anzeigen"
 
     ```text
-    for y from 0 to floor_height step 3 * l:
-        for x from 0 to floor_width step 3 * l:
-            platziere 9 große Fliesen rund um das Zentrum
-            platziere 4 kleine Fliesen an definierten Positionen im Zentrum
+    Gegeben: Fliesenlänge l, Halbe Länge h = l / 2
+
+    Für y von 0 bis Bodenhöhe in Schritten von 3 * l:
+        Für x von 0 bis Bodenbreite in Schritten von 3 * l:
+            Platziere große Fliesen (mit Kantenlänge l), zentriert um:
+                (x - h, y - h), (x + l, y), (x, y + h),
+                (x - h, y + 1.5l), (x + l, y + l), (x + 2l, y + h),
+                (x + h, y + 2l), (x + 1.5l, y + 2l), (x + l, y + 3l)
+            Platziere kleine Fliesen (mit Kantenlänge 0.5l) an:
+                (x + h, y), (x + 2l, y), (x + h, y + 1.5l), (x + 2l, y + 1.5l)
     ```
-
----
-
-## 💡 C++-Implementierung (Ausschnitt)
-
-??? "C++-Auszug anzeigen"
-
-    \include::../../../Fliesen/src/patterns/Pattern1A.cpp[]
 
 ---
 
 ## 📐 EBNF für Pattern 1A
 
 ```ebnf
-pattern1A       ::= block { block }
-block           ::= 9_large_tiles 4_small_tiles
-9_large_tiles   ::= tile_l{9}
-4_small_tiles   ::= tile_half{4}
-tile_l          ::= 'Tile(l, l)'
-tile_half       ::= 'Tile(0.5l, 0.5l)'
+pattern1A     = { rasterblock } ;
+rasterblock   = position , big_tiles , small_tiles ;
+position      = "at", "x =", number , "y =", number ;
+big_tiles     = 9 * big_tile ;
+small_tiles   = 4 * small_tile ;
+big_tile      = "tile(l, l, x, y)" ;
+small_tile    = "tile(0.5l, 0.5l, x, y)" ;
+
 ```
 
 > Diese EBNF-ähnliche Darstellung veranschaulicht den periodischen Aufbau eines Blocks, der aus 9 großen und 4 kleinen

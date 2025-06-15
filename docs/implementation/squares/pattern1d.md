@@ -20,50 +20,33 @@ Die Fliesen sind quadratisch und es gibt keine Rotation.
 
 ## 🔁 Algorithmus (Pseudocode)
 
-
 ??? "Pseudocode anzeigen"
 
     ```text
-    // Erste Reihe (oben)
-    für jede Spalte:
-        platziere Fliese bei (x, 0)
+    Gegeben: Fliesenlänge l, Offset o = 0.5 * l, Halbe Fliesenlänge h = l / 2
     
-    // Erste Spalte (links)
-    für jede Zeile ab 1:
-        platziere Fliese bei (0, y)
+    Erste Zeile (y = 0):
+        Für jede Spalte col (x = col * l):
+              Platziere große Fliese (l x l) bei (x, 0)
+              Falls col % 5 ∈ {0,1,2}:
+                    Platziere kleine Fliese (0.5 x 0.5) leicht versetzt oberhalb
+            
+    Erste Spalte (x = 0), ab Zeile 1:
+        Für jede Zeile row (y = row * l):
+              Platziere große Fliese (l x l) bei (0, y)
+              Falls row % 5 ∈ {0,1,3,4}:
+                  Platziere kleine Fliese leicht rechts davon
     
-    // Innenbereich in 5×5-Blöcken
-    für row in 1..rows step 5:
-        für col in 1..cols step 5:
-            für jeden (dx, dy) im Musteroffset:
-                platziere Fliese bei (col * l + dx, row * l + dy) falls innerhalb des Bodens
-    ```
-
----
-
-## 💡 C++-Implementierung (Auszug)
-
-
-??? "C++-Auszug anzeigen"
-
-    ```cpp
-    // Beispiel für Platzierung der Innenfliesen
-    for (int row = 1; row <= rows; row += 5) {
-        for (int col = 1; col <= cols; col += 5) {
-            double baseX = col * tile_length;
-            double baseY = row * tile_length;
+    Innerer Bereich (Blöcke à 5x5 Tiles):
+    Für jede Block-Zeile (row += 5) und Block-Spalte (col += 5):
+    Berechne baseX, baseY = col * l, row * l
     
-            for (const auto &[dx, dy] : patternOffsets) {
-                double x = baseX + dx;
-                double y = baseY + dy;
-    
-                if (x >= 0 && x + tile_length <= config.floor_width &&
-                    y >= 0 && y + tile_length <= config.floor_height) {
-                    floor.addTile({x, y, tile_length, tile_length, 0.0});
-                }
-            }
-        }
-    }
+       Für jedes (dx, dy) aus patternOffsets:
+           Setze x = baseX + dx, y = baseY + dy
+           Wenn innerhalb der Fläche:
+               Platziere große Fliese (ggf. gekürzt bei Rändern)
+               Falls volle Fliese:
+                   Platziere kleine Fliese direkt rechts davon
     ```
 
 ---
@@ -71,16 +54,29 @@ Die Fliesen sind quadratisch und es gibt keine Rotation.
 ## 📐 EBNF für Pattern 1D
 
 ```ebnf
-pattern1D       ::= border_row border_col { pattern_block }
-border_row      ::= tile_l{cols}
-border_col      ::= tile_l{rows - 1}
-pattern_block   ::= origin { tile_offset }
-tile_offset     ::= Tile(x + dx, y + dy)
-tile_l          ::= 'Tile(l, l)'
+pattern1D        = edge_rows , edge_cols , { block } ;
+
+edge_rows        = { edge_col_tile } ;
+edge_cols        = { edge_row_tile } ;
+
+edge_col_tile    = "tile(l,l,x,0)" , [ small_tile_above ] ;
+edge_row_tile    = "tile(l,l,0,y)" , [ small_tile_right ] ;
+
+block            = "block @", baseX , baseY , { tile_with_offset } ;
+
+tile_with_offset = big_tile , [ small_tile_right ] ;
+
+big_tile         = "tile(l,h,x,y)" ;
+small_tile_above = "tile(0.5l,0.5l,x,y+)" ;
+small_tile_right = "tile(0.5l,0.5l,x+l,y+h)" ;
+
+baseX            = float ;
+baseY            = float ;
+x, y             = float ;
 ```
 
-> Die Blockstruktur basiert auf 21 festen Offsets, die im 5×5-Raster mit variierenden Verschiebungen positioniert
-> werden.
+> Diese Spezifikation erfasst die Initialreihen und die wiederholte Struktur im inneren Bereich mit Fliesenplatzierung
+> inklusive Kürzung und angrenzender kleiner Fliese.
 
 ---
 

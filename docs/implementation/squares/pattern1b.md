@@ -17,55 +17,44 @@ Das Ergebnis ist ein „diagonales“ Layout, das an ein Treppenmuster erinnert.
 
 ## 🔁 Algorithmus (Pseudocode)
 
-
 ??? "Pseudocode anzeigen"
 
     ```text
-    block_index = 0
-    for y from 0 to floor_height step 2 * l:
-        shift_x = block_index * 0.5 * l
-        shift_y = 0
+    Gegeben: Fliesenlänge l, halbe Länge h = l / 2
     
-        for x from 0 to floor_width step 2 * l:
-            platziere 2×2 Block bei (x + shift_x, y - shift_y)
+    Setze block_index = 0
+    Für y von 0 bis Bodenhöhe in Schritten von 2 * l:
+        Berechne shift_x = block_index * 0.5 * l
+    
+        // Linker Rand
+        Setze shift_y_edge = -0.5 * l
+        Setze x_edge = -2 * l
+        Solange (x_edge + shift_x + 2 * l) ≥ 0:
+            Platziere 2x2 große Fliesen bei:
+                (x_edge + shift_x, y - shift_y_edge)
+                (x_edge + shift_x + l, y - shift_y_edge)
+                (x_edge + shift_x, y + l - shift_y_edge)
+                (x_edge + shift_x + l, y + l - shift_y_edge)
+            Falls Platz:
+                Platziere kleine Fliese (0.5 x 0.5) bei:
+                    (x_edge + shift_x + 2l, y - shift_y_edge + 1.5l)
+            shift_y_edge -= 0.5 * l
+            x_edge -= 2 * l
+    
+        // Hauptbereich
+        Setze shift_y = 0
+        Für x von 0 bis Bodenbreite - shift_x in Schritten von 2 * l:
+            Platziere 2x2 große Fliesen bei:
+                (x + shift_x, y - shift_y)
+                (x + shift_x + l, y - shift_y)
+                (x + shift_x, y + l - shift_y)
+                (x + shift_x + l, y + l - shift_y)
+            Falls Platz:
+                Platziere kleine Fliese bei:
+                    (x + shift_x + 2l, y - shift_y + 1.5l)
             shift_y += 0.5 * l
     
         block_index += 1
-        ggf. Zurücksetzen von block_index
-    ```
-
----
-
-## 💡 C++-Implementierung (Ausschnitt)
-
-
-??? "C++-Auszug anzeigen"
-
-    ```cpp
-    while (y <= config.floor_height) {
-        const double shift_x = block_index * 0.5 * l;
-    
-        double x = 0.0;
-        double shift_y = 0.0;
-    
-        while (x <= config.floor_width) {
-            floor.addTile({x + shift_x, y - shift_y, l, l, 0.0});
-            floor.addTile({x + shift_x + l, y - shift_y, l, l, 0.0});
-            floor.addTile({x + shift_x, y + l - shift_y, l, l, 0.0});
-            floor.addTile({x + shift_x + l, y + l - shift_y, l, l, 0.0});
-    
-            x += 2 * l;
-            shift_y += 0.5 * l;
-        }
-    
-        y += 2 * l;
-    
-        if (block_index > config.floor_width / l * 0.625) {
-            block_index = 0;
-        } else {
-            block_index += 1;
-        }
-    }
     ```
 
 ---
@@ -73,15 +62,24 @@ Das Ergebnis ist ein „diagonales“ Layout, das an ein Treppenmuster erinnert.
 ## 📐 EBNF für Pattern 1B
 
 ```ebnf
-pattern1B     ::= row { row }
-row           ::= shifted_blocks
-shifted_blocks ::= shifted_block { shifted_block }
-shifted_block ::= tile_l tile_l tile_l tile_l
-tile_l        ::= 'Tile(l, l)'
+pattern1B     = { block_row } ;
+block_row     = "row", index , shift_x , [ left_edge_blocks ] , { core_block } ;
+
+index         = integer ;
+shift_x       = "shift_x =", float ;
+left_edge_blocks = { shifted_block_left } ;
+core_block    = shifted_block_core ;
+
+shifted_block_left  = "block @", x , y , "shifted_y =", float , [ small_tile ] ;
+shifted_block_core  = "block @", x , y , "shifted_y =", float , [ small_tile ] ;
+
+small_tile    = "tile(0.5l, 0.5l, x, y)" ;
+x             = float ;
+y             = float ;
 ```
 
-> Jeder `shifted_block` ist ein 2×2-Quadratblock mit Versatz. Die Zeilen selbst sind ebenfalls entlang der X-Achse
-> verschoben.
+> Diese EBNF beschreibt die Anordnung von Blockreihen mit X-Shift und Y-Verschiebung.
+> Die Blöcke bestehen aus je 4 großen Fliesen und einer kleinen Fliese.
 
 ---
 
