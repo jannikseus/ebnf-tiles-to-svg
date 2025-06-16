@@ -6,8 +6,7 @@ Diese Seite dokumentiert ein C++-Projekt zur automatisierten Erzeugung und Visua
 ## 🎯 Zielsetzung
 
 Ziel des Projekts ist die Entwicklung eines Programms, das auf Basis selbst definierter Musterkonfigurationen (Pattern)
-automatisch Fliesen auf einer Fläche anordnet. Das Ergebnis wird als **CSV-Datei** für Weiterverarbeitung und als *
-*SVG-Datei** zur Visualisierung ausgegeben.
+automatisch Fliesen auf einer Fläche anordnet. Das Ergebnis wird als **CSV-Datei** für Weiterverarbeitung und als **SVG-Datei** zur Visualisierung ausgegeben.
 
 ## 🧱 Motivation
 

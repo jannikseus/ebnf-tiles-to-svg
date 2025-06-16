@@ -18,3 +18,4 @@ Dieses Kapitel listet die im Rahmen der Projektarbeit verwendeten Quellen und Re
 - [nlohmann/json GitHub](https://github.com/nlohmann/json)
 - [CMake Dokumentation](https://cmake.org/documentation/)
 - [CPPReference – C++ Standardbibliothek](https://en.cppreference.com/)
+- [Refactoring-Guru - Factory Pattern](https://refactoring.guru/design-patterns/abstract-factory)

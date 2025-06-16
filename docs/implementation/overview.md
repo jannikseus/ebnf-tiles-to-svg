@@ -22,25 +22,13 @@ jannik-seus/
 └── README.md               # Kurzbeschreibung des Projekts
 ```
 
-## 🧱 Zentrale Klassen
-
-| Klasse                               | Zweck                                                                                  |
-|--------------------------------------|----------------------------------------------------------------------------------------|
-| `Tile`                               | Repräsentiert eine einzelne Fliese (Position, Größe, Rotation)                         |
-| `Floor`                              | Verwaltung der Gesamtfläche und aller Fliesen                                          |
-| `Config`                             | Einlesen und Bereitstellen der Parameter aus der JSON-Datei                            |
-| `Pattern`                            | Abstrahiertes Fliesenmuster für verschiedene Musterklassen (z.B. Pattern1A, Pattern1B) |
-| `Pattern1A`, `Pattern1B`             | Konkrete Implementierungen eines Fliesenverlegemusters                                 |
-| `PatternFactory`                     | Factory zur Auswahl und Erzeugung eines Pattern-Objekts anhand der Konfiguration       |
-| `Floor::writeCsv`, `Floor::writeSvg` | Methoden zum Export der Ergebnisse                                                     |
-
 ## 🔁 Programmablauf
 
 1. **Einlesen der Konfigurationsdatei** (`examples/*.json`)
     - über `Config` mit Hilfe von `nlohmann/json`
-2. **Erzeugen eines leeren `Floor`-Objekts**
+2. **Erzeugen eines `Floor`-Objekts**
 3. **Instanziierung des gewünschten Patterns über Factory**
-    - `std::unique_ptr<Pattern> pattern = PatternFactory::create(config.getPatternName());`
+    - `std::unique_ptr<Pattern> pattern = Pattern::create(config);`
 4. **Anwenden des Patterns auf den Boden**
     - `pattern->apply(floor, config);`
 5. **Export der Ergebnisse**

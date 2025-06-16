@@ -18,10 +18,10 @@ Fischgrät, Teilfliesen etc.
 - C++17-kompatibler Compiler (z. B. GCC, Clang, MSVC, MinGW)
 - Git
 
-### Empfohlene Umgebung
+### Test-Umgebung
 
-- CLion oder VSCode mit CMake-Plugin
-- Plattform: Windows, Linux oder macOS
+- CLion mit CMake-Plugin
+- Plattform: Windows
 
 ---
 
@@ -35,8 +35,9 @@ jannik-seus/
     ├── examples/            # Beispielhafte JSON-Konfigurationen aller Verbandstypen
     ├── CMakeLists.txt       # Build-Konfiguration
 └── docs/                    # Dokumentation (Markdown), deploybed als GitLab Page mit Mkdocs
-├── .clang-tidy          # Clang-Tidy Konfiguration
+├── .clang-tidy             # Clang-Tidy Konfiguration
 ├── .gitignore
+├── .build-pdf.bat          # Skript zur PDF-Erstellung anhand von docs/ (benötigt pandocs+latex)
 └── README.md
 ```
 
@@ -115,7 +116,7 @@ Beispiel: `examples/config_b_blockparkett.json`
 
 ## 📸 Weitere Dokumentation
 
-Fortführende Dokumentation ist dem [docs/-Verzeichnis](docs) und/oder [GitLab Pages](https://jannik-seus-d6c8b8.pages.gitlab.rlp.net/) dieses Projektes zu entnehmen. 
+Fortführende Dokumentation ist dem [docs/-Verzeichnis](docs) und/oder [GitLab Pages](https://jannik-seus-d6c8b8.pages.gitlab.rlp.net/) dieses Projektes zu entnehmen.
 ---
 
 Für Feedback, Erweiterungen oder Dokumentationshilfe – einfach melden!

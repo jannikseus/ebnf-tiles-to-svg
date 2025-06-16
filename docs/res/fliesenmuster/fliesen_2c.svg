@@ -32,10 +32,10 @@
 <text x="250.00" y="175.00" font-size="10" fill="black" text-anchor="middle" alignment-baseline="middle">14</text>
 <polygon points="350.00,100.00 350.00,200.00 300.00,200.00 300.00,100.00 " fill="tomato" stroke="black" stroke-width="1" />
 <text x="325.00" y="150.00" font-size="10" fill="black" text-anchor="middle" alignment-baseline="middle">15</text>
-<polygon points="350.00,100.00 450.00,100.00 450.00,150.00 350.00,150.00 " fill="lightblue" stroke="black" stroke-width="1" />
-<text x="400.00" y="125.00" font-size="10" fill="black" text-anchor="middle" alignment-baseline="middle">16</text>
-<polygon points="350.00,150.00 450.00,150.00 450.00,200.00 350.00,200.00 " fill="lightblue" stroke="black" stroke-width="1" />
-<text x="400.00" y="175.00" font-size="10" fill="black" text-anchor="middle" alignment-baseline="middle">17</text>
+<polygon points="350.00,100.00 400.00,100.00 400.00,150.00 350.00,150.00 " fill="lightblue" stroke="black" stroke-width="1" />
+<text x="375.00" y="125.00" font-size="10" fill="black" text-anchor="middle" alignment-baseline="middle">16</text>
+<polygon points="350.00,150.00 400.00,150.00 400.00,200.00 350.00,200.00 " fill="lightblue" stroke="black" stroke-width="1" />
+<text x="375.00" y="175.00" font-size="10" fill="black" text-anchor="middle" alignment-baseline="middle">17</text>
 <polygon points="0.00,200.00 100.00,200.00 100.00,250.00 0.00,250.00 " fill="lightblue" stroke="black" stroke-width="1" />
 <text x="50.00" y="225.00" font-size="10" fill="black" text-anchor="middle" alignment-baseline="middle">18</text>
 <polygon points="0.00,250.00 100.00,250.00 100.00,300.00 0.00,300.00 " fill="lightblue" stroke="black" stroke-width="1" />
